@@ -204,6 +204,16 @@ which the `/roles` page renders directly — do not re-translate them locally).
 
 Hech bir presetda yo'q — default faqat admin (`*`).
 
+### registry — Davlat reestri / Госреестр *(2026-11-29)*
+| Key | uz | ru |
+|---|---|---|
+| `registry.view` | Reestr hisob-kitobini ko‘rish | Просмотр расчётов по реестру |
+| `registry.manage` | Davlat pulini kiritish va reestrni yoqish/o‘chirish | Ввод денег от государства и включение реестра |
+| `students.registry` *(students guruhida)* | O‘quvchiga davlat reestri belgisini qo‘yish/olib tashlash | Отметка ученика в госреестре |
+
+Uchalasi ham hech bir presetda yo'q — default faqat admin (`*`). `students.registry`
+siz formada belgi faqat ko'rinadi (o'zgartirilmaydi); backend o'zgargan qiymatni 403 bilan rad etadi.
+
 ### teacher — O'qituvchi kabineti / Кабинет преподавателя
 | Key | uz | ru |
 |---|---|---|
@@ -429,6 +439,10 @@ automatically (`01-api-integration.md` §2.6).
 | GET | `/teachers/me/today` | `teacher.today` | ⊕ |
 | GET | `/teachers/me/dashboard` | `teacher.dashboard` | |
 | GET | `/audit-logs` · `/audit-logs/:id` | `audit.view` | |
+| GET | `/registry/settings` | `registry.view` ∨ `registry.manage` | ⊕ |
+| PUT | `/registry/settings` | `registry.manage` | |
+| GET | `/registry/months` · `/registry/month` | `registry.view` | ⊕ |
+| PUT | `/registry/state-payments` | `registry.manage` | |
 | GET | `/telegram/settings` · PUT · bot-token · send-now | `telegram.settings` | |
 | GET | `/telegram/students/:studentId/link` | `students.view` | |
 | POST | `/telegram/students/:studentId/link/regenerate` | `students.update` | |
@@ -460,6 +474,8 @@ the page is open to any authenticated user.
 | `/today` | `teacher.today` |
 | `/my-dashboard` | `teacher.dashboard` |
 | `/audit-logs` | `audit.view` |
+| `/registry` | `registry.view` |
+| `/registry/settings` | `registry.manage` |
 | `/users` | `users.view` |
 | `/users/:id` (staff card) | `staffPerformance.view` |
 | `/my-performance` | `staffAttendance.viewOwn` |

@@ -15,6 +15,9 @@
       </span>
     </div>
 
+    <p v-if="month.isRegistry" class="mt-0.5 text-xs text-info">
+      {{ t('students.registry.monthNote', { amount: formatSom(month.registryAmount) }) }}
+    </p>
     <p v-if="(month.lessonsExcused ?? 0) > 0" class="mt-0.5 border-s-2 border-info ps-2 text-xs text-info">
       {{ t('students.view.table.excused', { count: month.lessonsExcused }) }}
     </p>

@@ -1,0 +1,45 @@
+<template>
+  <div v-if="visible" class="rounded-lg border border-border bg-surface-muted p-3">
+    <UiCheckbox v-model="model" :label="t('students.registry.label')" :disabled="!canEdit" />
+    <p class="ms-[30px] mt-1 text-xs text-muted-foreground">{{ t('students.registry.hint') }}</p>
+    <p v-if="!centerEnabled" class="ms-[30px] mt-1 text-xs font-semibold text-warning">
+      {{ t('students.registry.centerOff') }}
+    </p>
+    <p v-else-if="model && !stored" class="ms-[30px] mt-1 text-xs text-foreground">
+      {{ t('students.registry.onHint') }}
+    </p>
+    <p v-else-if="!model && stored" class="ms-[30px] mt-1 text-xs font-semibold text-warning">
+      {{ t('students.registry.offHint') }}
+    </p>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { UiCheckbox } from '@/shared/components'
+import { useScopeStore } from '@/stores/scope.store'
+
+const { t } = useI18n()
+
+interface Props {
+  centerId: number | null
+  /** The mark when the form opened. */
+  stored: boolean
+  /** `students.registry` — without it the mark is only shown. */
+  canEdit: boolean
+}
+const props = defineProps<Props>()
+const model = defineModel<boolean>({ required: true })
+
+const scope = useScopeStore()
+const centerEnabled = computed(
+  () => !!scope.centers.find((c) => c.id === props.centerId)?.registryEnabled,
+)
+/**
+ * The mark is offered only where the center has the registry on; a student who
+ * already carries it keeps seeing it (so it can be removed) even after the
+ * center turned the registry off.
+ */
+const visible = computed(() => centerEnabled.value || props.stored)
+</script>

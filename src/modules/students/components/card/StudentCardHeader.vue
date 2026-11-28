@@ -17,6 +17,9 @@
     <UiBadge v-if="student" :variant="STUDENT_STATUS_VARIANTS[student.status]">
       {{ t(STUDENT_STATUS_LABEL_KEYS[student.status]) }}
     </UiBadge>
+    <UiBadge v-if="student?.isRegistry" :variant="student.registryThisMonth ? 'info' : 'neutral'" :title="t(student.registryThisMonth ? 'students.registry.badgeHint' : 'students.registry.badgeInactive')">
+      {{ t('students.registry.badge') }}
+    </UiBadge>
 
     <div class="ms-auto flex flex-wrap items-center gap-4">
       <StudentCardFee :student="student" @changed="emit('changed')" />

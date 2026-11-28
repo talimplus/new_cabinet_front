@@ -7,6 +7,7 @@
     :empty-text="t('students.empty')"
     :row-click="(row) => emit('open', row as unknown as Student)"
   >
+    <template #cell-lastName="{ row }">{{ (row as Student).lastName }} <UiBadge v-if="(row as Student).isRegistry" variant="info">{{ t('students.registry.badge') }}</UiBadge></template>
     <template #cell-phone="{ row }"><span class="whitespace-nowrap font-mono">{{ formatPhone((row as Student).phone) || '—' }}</span></template>
     <template #cell-groups="{ row }">{{ groupNames(row as Student) }}</template>
     <template #cell-subject="{ row }">{{ subjectNames(row as Student) }}</template>
@@ -50,7 +51,7 @@
 </template>
 
 <script setup lang="ts">
-import { UiTable, UiIconButton } from '@/shared/components'
+import { UiTable, UiIconButton, UiBadge } from '@/shared/components'
 import { Pencil, Eye, Trash2 } from '@/shared/icons'
 import { formatSom } from '@/shared/utils/format-money'
 import { formatDate } from '@/shared/utils/format-date'

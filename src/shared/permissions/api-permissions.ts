@@ -126,6 +126,18 @@ export const API_PERMISSIONS: ApiPermissionRule[] = [
   { method: GET, path: '/audit-logs', permissions: [Permission.AUDIT_VIEW] },
   { method: GET, path: '/audit-logs/:id', permissions: [Permission.AUDIT_VIEW] },
 
+  // ---- davlat reestri (filial bo'yicha; "Barcha filiallar" — butun tashkilot) ----
+  {
+    method: GET,
+    path: '/registry/settings',
+    permissions: [Permission.REGISTRY_VIEW, Permission.REGISTRY_MANAGE],
+    acceptsCenterId: true,
+  },
+  { method: PUT, path: '/registry/settings', permissions: [Permission.REGISTRY_MANAGE] },
+  { method: GET, path: '/registry/months', permissions: [Permission.REGISTRY_VIEW], acceptsCenterId: true },
+  { method: GET, path: '/registry/month', permissions: [Permission.REGISTRY_VIEW], acceptsCenterId: true },
+  { method: PUT, path: '/registry/state-payments', permissions: [Permission.REGISTRY_MANAGE] },
+
   // ---- attendance: kelmaganlar ro'yxati ----
   { method: GET, path: '/attendance/absences', permissions: [Permission.ATTENDANCE_VIEW], acceptsCenterId: true },
   { method: PUT, path: '/attendance/absences/:id/follow-up', permissions: [Permission.ATTENDANCE_MANAGE] },

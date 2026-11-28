@@ -22,6 +22,8 @@ export default {
     subjects: 'Предметы',
     rooms: 'Комнаты',
     telegram: 'Telegram-бот',
+    registry: 'Госреестр',
+    registrySettings: 'Настройка реестра',
     organization: 'Учебный центр',
     schedule: 'Расписание',
     syllabuses: 'Учебные планы',

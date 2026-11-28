@@ -42,6 +42,8 @@ interface StudentFormState extends DiscountState {
   comment: string
   /** Edit-only: the day the student joined the groups added now (default today). */
   groupJoinedAt: Date | null
+  /** State registry mark. */
+  isRegistry: boolean
 }
 
 function blankState(centerId: number | null): StudentFormState {
@@ -50,6 +52,7 @@ function blankState(centerId: number | null): StudentFormState {
     referrerId: null, groupFees: {}, heardAboutUs: '', preferredTime: null,
     preferredDays: [], centerId, groupIds: [], subjectIds: [],
     passportSeries: '', passportNumber: '', jshshir: '', comment: '', groupJoinedAt: new Date(),
+    isRegistry: false,
     ...blankDiscount(),
   }
 }
@@ -64,12 +67,16 @@ export function useStudentForm(
   defaultCenterId: () => number | null,
   /** `students.personalFee` — without it the price field is hidden and never sent. */
   canSetPersonalFee: () => boolean = () => true,
+  /** `students.registry` — without it the mark is shown read-only and never sent. */
+  canSetRegistry: () => boolean = () => false,
 ) {
   const { subjects, groups, referrers, loadFor, clear } = useStudentOptions()
 
   const form = reactive<StudentFormState>(blankState(defaultCenterId()))
   /** Personal price per group when the edit opened (0 — the group price is used). */
   let storedFees: Record<number, number> = {}
+  /** The registry mark when the form opened — only a change is sent. */
+  const storedRegistry = ref(false)
   /** Upcoming prices (set in a paid month, start next month) — for the field hints. */
   const upcomingFees = ref<Record<number, { fee: number; from: string }>>({})
   const errors = reactive<Record<string, string>>({})
@@ -126,6 +133,7 @@ export function useStudentForm(
     baseline = { enabled: false, freeMonths: 0 }
     hadDiscount.value = false
     storedFees = {}
+    storedRegistry.value = !!editing?.isRegistry
     upcomingFees.value = {}
     originalGroupIds.value = [...(editing?.groupIds ?? [])]
     removableGroupIds.value = [...(editing?.removableGroupIds ?? [])]
@@ -165,6 +173,7 @@ export function useStudentForm(
     form.passportNumber = editing.passportNumber ?? ''
     form.jshshir = editing.jshshir ?? ''
     form.comment = editing.comment ?? ''
+    form.isRegistry = !!editing.isRegistry
     const discount = discountFromStudent(editing)
     Object.assign(form, discount)
     baseline = { enabled: discount.discountEnabled, freeMonths: discount.freeMonths }
@@ -231,6 +240,9 @@ export function useStudentForm(
       payload.groupJoinedAt = joined
     }
     applyFee(payload)
+    if (canSetRegistry() && form.isRegistry !== storedRegistry.value) {
+      payload.isRegistry = form.isRegistry
+    }
 
     // Identity: passport and jshshir are mutually exclusive.
     if (form.jshshir.trim()) {
@@ -276,7 +288,7 @@ export function useStudentForm(
   }
 
   return {
-    form, errors, subjects, groups, groupOptions, lockedGroupIds, addedGroupIds, referrers, showSubjects, upcomingFees, hadDiscount,
+    form, errors, subjects, groups, groupOptions, lockedGroupIds, addedGroupIds, referrers, showSubjects, upcomingFees, hadDiscount, storedRegistry,
     reset, validate, toPayload, setBackendErrors, setGroupIds,
   }
 }

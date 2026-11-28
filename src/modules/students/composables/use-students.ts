@@ -1,5 +1,6 @@
 import { computed, reactive, ref } from 'vue'
 import { fetchStudents, fetchStudentById, createStudent, updateStudent, changeStudentStatus } from '../api/students.api'
+import { notifyRegistryChange } from '../utils/registry-notice'
 import { fetchSubjects } from '@/modules/subjects/api/subjects.api'
 import { optionalRequest, emptyPage } from '@/shared/permissions/optional-request'
 import { mapBackendErrors } from '@/shared/utils/backend-errors'
@@ -151,7 +152,7 @@ export function useStudents(
       return applyStatus(p.student, StudentStatus.ACTIVE, { startDate: p.startDate })
     }
     try {
-      await updateStudent(p.student.id, p.form!)
+      notifyRegistryChange(await updateStudent(p.student.id, p.form!))
     } catch (error) {
       // Field errors (e.g. `groupJoinedAt`) belong under the edit form's inputs.
       start.close()
@@ -179,9 +180,9 @@ export function useStudents(
     try {
       if (editing.value) {
         const { status: _omit, ...body } = form // status changes go through change-status
-        await updateStudent(editing.value.id, body)
+        notifyRegistryChange(await updateStudent(editing.value.id, body))
       } else {
-        await createStudent(form)
+        notifyRegistryChange(await createStudent(form))
       }
       notify.success(t('common.saved'))
       modalOpen.value = false

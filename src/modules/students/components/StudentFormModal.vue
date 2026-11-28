@@ -20,7 +20,8 @@
         <UiSelect :model-value="form.referrerId" :options="referrers" :label="t('students.form.referrer')" :disabled="!form.centerId" @update:model-value="form.referrerId = toNum($event)" />
         <UiInput v-model="form.heardAboutUs" :label="t('students.form.heardAboutUs')" />
       </div>
-      <StudentGroupFeesField v-if="canSetPersonalFee" v-model="form.groupFees" :groups="selectedGroups" :upcoming="upcomingFees" />
+      <StudentRegistryField v-model="form.isRegistry" :center-id="form.centerId" :stored="storedRegistry" :can-edit="canSetRegistry" />
+      <StudentGroupFeesField v-if="canSetPersonalFee && !form.isRegistry" v-model="form.groupFees" :groups="selectedGroups" :upcoming="upcomingFees" />
       <UiTextarea v-model="form.comment" :label="t('students.form.comment')" :rows="2" />
       <StudentIdentityFields v-model:passport-series="form.passportSeries" v-model:passport-number="form.passportNumber" v-model:jshshir="form.jshshir" />
       <StudentDiscountSection v-model:enabled="form.discountEnabled" v-model:free-months="form.freeMonths" :free-window="editing?.freeWindow" :stored-free-months="editing?.freeMonths" v-model:use-periods="form.usePeriods" v-model:base-discounts="form.baseDiscounts" :confirm-off="hadDiscount" :error="errors.baseDiscounts" v-model:periods="form.discountPeriods" :group-options="selectedGroups" />
@@ -40,6 +41,7 @@ import { UiModal, UiInput, UiPhoneInput, UiSelect, UiDatepicker, UiTextarea, UiB
 import StudentIdentityFields from './StudentIdentityFields.vue'
 import StudentDiscountSection from './StudentDiscountSection.vue'
 import StudentGroupFeesField from './StudentGroupFeesField.vue'
+import StudentRegistryField from './StudentRegistryField.vue'
 import { useStudentForm } from '../composables/use-student-form'
 import { usePermissions } from '@/shared/composables/use-permissions'
 import { useBrandingStore } from '@/stores/branding.store'
@@ -51,7 +53,7 @@ import type { StudentForm } from '../interfaces/student-form.interface'
 const { t } = useI18n()
 
 /** Personal price is admin-only by default — reception typed the group price there by mistake. */
-const { canSetPersonalFee } = usePermissions()
+const { canSetPersonalFee, canSetRegistry } = usePermissions()
 const props = defineProps<{
   modelValue: boolean
   editing: Student | null
@@ -60,8 +62,8 @@ const props = defineProps<{
 }>()
 const emit = defineEmits<{ 'update:modelValue': [value: boolean]; submit: [payload: StudentForm] }>()
 
-const { form, errors, subjects, groups, groupOptions, lockedGroupIds, addedGroupIds, referrers, showSubjects, upcomingFees, hadDiscount, reset, validate, toPayload, setBackendErrors, setGroupIds } =
-  useStudentForm(() => props.defaultCenterId, () => canSetPersonalFee.value)
+const { form, errors, subjects, groups, groupOptions, lockedGroupIds, addedGroupIds, referrers, showSubjects, upcomingFees, hadDiscount, storedRegistry, reset, validate, toPayload, setBackendErrors, setGroupIds } =
+  useStudentForm(() => props.defaultCenterId, () => canSetPersonalFee.value, () => canSetRegistry.value)
 
 const timeOptions = computed(() =>
   Object.values(StudentPreferredTime).map((v) => ({ label: t(PREFERRED_TIME_LABEL_KEYS[v]), value: v })),

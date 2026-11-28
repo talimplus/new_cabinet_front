@@ -124,6 +124,18 @@ const appChildren: RouteRecordRaw[] = [
     meta: { titleKey: 'layout.menu.auditLogs', permission: [Permission.AUDIT_VIEW] },
   },
   {
+    path: 'registry',
+    name: 'registry',
+    component: () => import('@/modules/registry/views/RegistryView.vue'),
+    meta: { titleKey: 'layout.menu.registry', permission: [Permission.REGISTRY_VIEW] },
+  },
+  {
+    path: 'registry/settings',
+    name: 'registry-settings',
+    component: () => import('@/modules/registry/views/RegistrySettingsView.vue'),
+    meta: { titleKey: 'layout.menu.registrySettings', permission: [Permission.REGISTRY_MANAGE] },
+  },
+  {
     path: 'absences',
     name: 'absences',
     component: () => import('@/modules/absences/views/AbsencesView.vue'),

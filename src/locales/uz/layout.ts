@@ -22,6 +22,8 @@ export default {
     subjects: 'Fanlar',
     rooms: 'Xonalar',
     telegram: 'Telegram bot',
+    registry: 'Davlat reestri',
+    registrySettings: 'Reestr sozlamasi',
     organization: "O'quv markazi",
     schedule: 'Dars jadvali',
     syllabuses: 'Kurs rejalari',

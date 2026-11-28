@@ -58,6 +58,7 @@ export default {
     subscriptions: 'Obuna',
     referrals: 'Tavsiyalar',
     telegram: 'Telegram',
+    registry: 'Davlat reestri',
     other: 'Boshqa',
   },
   detail: {

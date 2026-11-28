@@ -61,6 +61,10 @@ export interface Student {
   removableGroupIds?: number[]
   /** First N months free (0 — none). */
   freeMonths?: number
+  /** State-registry mark as last entered (the state pays; the student is not billed). */
+  isRegistry?: boolean
+  /** PUT/POST /students only — when the registry mark changed. */
+  registry?: StudentRegistryChange | null
   /** The free window (`GET /students/{id}` only); null until the student has a group. */
   freeWindow?: FreeWindow | null
   /** `GET /students/{id}` only: the personal price in each current group. */
@@ -128,4 +132,12 @@ export interface StudentGroupFee {
   upcomingFromMonth: string | null
   /** The group's own current price. */
   groupMonthlyFee: number
+}
+
+/** Returned by POST/PUT /students when `isRegistry` changed. */
+export interface StudentRegistryChange {
+  /** `YYYY-MM-01` — the month the mark takes effect. */
+  effectiveFrom: string
+  /** Money was already taken this month — the registry starts next month. */
+  deferred: boolean
 }

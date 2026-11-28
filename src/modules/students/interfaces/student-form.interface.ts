@@ -49,6 +49,11 @@ export interface StudentForm {
   clearDiscount?: boolean
   /** First N months free; sent only when it differs from the stored value (0 on create is omitted). */
   freeMonths?: number
+  /**
+   * State registry; sent only when it changed (`students.registry`). Set →
+   * from this month (next month when money was already taken), cleared → this month.
+   */
+  isRegistry?: boolean
   discountPeriods?: DiscountPeriodForm[]
   status?: StudentStatus
   centerId?: number

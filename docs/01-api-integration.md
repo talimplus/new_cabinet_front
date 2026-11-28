@@ -1384,6 +1384,29 @@ All `statistics.view`, `acceptsCenterId: true`. Verified against the live API.
 
 Frontend: `/` (statistics) and `/statistics/:kind` (inner pages). The period lives in `?from=&to=` and is carried into the inner page; the trend switch is `?trend=6|12`.
 
+### 5.17b State registry — davlat reestri (2026-11-29)
+
+Reestrdagi o'quvchining oylik to'lovini davlat qoplaydi (integratsiya yo'q). Verified against the local API.
+
+| Endpoint | Body / params | Response |
+|---|---|---|
+| `GET /registry/settings` ⊕ | — | `{ centers: [{ centerId, name, enabled, flaggedStudents }] }` |
+| `PUT /registry/settings` | `{ centerId, enabled }` — SHU OYDAN | `{ centerId, enabled, effectiveFrom, affectedStudents, deferredStudents }` |
+| `GET /registry/months` ⊕ | — | `{ enabled, months: [{ forMonth: 'YYYY-MM', students, rows, registryAmount, teacherShare, stateAmount\|null, profit\|null }] }` (newest first, ≤ 24) |
+| `GET /registry/month` ⊕ | `forMonth=YYYY-MM` | `{ forMonth, isCurrentMonth, totals, centers[], teachers[], students[] }` — `modules/registry/interfaces/registry.interface.ts` |
+| `PUT /registry/state-payments` | `{ centerId, forMonth: 'YYYY-MM', amount\|null, note? }` — `null` deletes; future month → 422 `forMonth` | `{ centerId, forMonth, amount }` |
+
+- Student: `isRegistry` on `POST/PUT /students` (needs `students.registry`; center off → 422 `isRegistry`).
+  Response then carries `registry: { effectiveFrom, deferred }` — `deferred` = money already taken this month, the
+  registry starts next month (front shows a warning toast).
+- `GET /students`, `GET /students/:id`: `isRegistry`. `GET /payments/student/:id/summary`: profile
+  `isRegistry` + `registryThisMonth`; months `isRegistry` + `registryAmount`.
+- Payment rows: `isRegistry`, `registryAmount` (decimal string). A registry row is `amountDue 0`, `status paid`.
+- `GET /centers/all`: `registryEnabled` (the student form shows the checkbox only there; the settings page
+  reloads the centers list after a toggle).
+- `GET /staff-salaries/forecast`: `groups[].registry`, `totals.registry`, `shares.registry` (already in the
+  calculated salary — informational).
+
 ### 5.18a Teacher dashboard (2026-11-11)
 `GET /teachers/me/dashboard` — `month?` (`YYYY-MM`, default current), `teacherId?`
 (ignored for a `teacher`-role user, who always gets themself; anyone else must

@@ -2,6 +2,7 @@ import { AppLocale } from '@/shared/enums/app-locale.enum'
 
 import uzAbsences from './uz/absences'
 import uzAuditLogs from './uz/auditLogs'
+import uzRegistry from './uz/registry'
 import uzAuth from './uz/auth'
 import uzCandidates from './uz/candidates'
 import uzCenters from './uz/centers'
@@ -31,6 +32,7 @@ import uzUsers from './uz/users'
 
 import ruAbsences from './ru/absences'
 import ruAuditLogs from './ru/auditLogs'
+import ruRegistry from './ru/registry'
 import ruAuth from './ru/auth'
 import ruCandidates from './ru/candidates'
 import ruCenters from './ru/centers'
@@ -66,6 +68,7 @@ export const messages = {
   [AppLocale.UZ]: {
     absences: uzAbsences,
     auditLogs: uzAuditLogs,
+    registry: uzRegistry,
     auth: uzAuth,
     candidates: uzCandidates,
     centers: uzCenters,
@@ -96,6 +99,7 @@ export const messages = {
   [AppLocale.RU]: {
     absences: ruAbsences,
     auditLogs: ruAuditLogs,
+    registry: ruRegistry,
     auth: ruAuth,
     candidates: ruCandidates,
     centers: ruCenters,

@@ -25,6 +25,10 @@ export interface Payment {
   amountPaid: number | string
   remainingAmount: number
   status: PaymentStatus
+  /** State-registry month: nothing is billed to the student (amountDue 0), the state pays. */
+  isRegistry?: boolean
+  /** Base of the teacher's % in a registry month (decimal string). */
+  registryAmount?: string | number
   forMonth: string
   dueDate: string
   hardDueDate: string

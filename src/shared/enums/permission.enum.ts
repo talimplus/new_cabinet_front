@@ -115,6 +115,12 @@ export enum Permission {
   // audit log
   AUDIT_VIEW = 'audit.view',
 
+  // state registry (davlat reestri)
+  REGISTRY_VIEW = 'registry.view',
+  REGISTRY_MANAGE = 'registry.manage',
+  /** Mark a student as state-registry (exempt from the monthly fee). Admin-only by default. */
+  STUDENTS_REGISTRY = 'students.registry',
+
   // teacher cabinet
   TEACHER_TODAY = 'teacher.today',
   TEACHER_DASHBOARD = 'teacher.dashboard',

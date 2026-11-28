@@ -11,6 +11,8 @@ export interface Center {
   checkInRadiusMeters?: number | null
   /** Center Wi-Fi public IP — set via POST /centers/:id/capture-ip. */
   publicIp?: string | null
+  /** State registry is on in this center (current month). Toggled on the registry settings page. */
+  registryEnabled?: boolean
 }
 
 /** POST /centers/:id/capture-ip response — the external IP the server recorded. */

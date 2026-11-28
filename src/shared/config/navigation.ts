@@ -2,7 +2,7 @@ import {
   CalendarDays, ChartColumn, LayoutDashboard, Users, Flag, BookOpen, CreditCard, Wallet,
   DollarSign, ReceiptText, ClipboardList, UserPlus, GraduationCap, Pause, Ban,
   CheckCheck, Coins, Building2, DoorOpen, Settings2, ShieldCheck, CalendarRange, UserCheck,
-  TrendingUp, Palette, Send, PhoneCall, CalendarOff, Briefcase, History,
+  TrendingUp, Palette, Send, PhoneCall, CalendarOff, Briefcase, History, Landmark,
 } from '@/shared/icons'
 import { Permission } from '@/shared/enums/permission.enum'
 import { UserRole } from '@/shared/enums/user-role.enum'
@@ -51,6 +51,7 @@ export const navigation: NavGroup[] = [
       { labelKey: 'layout.menu.payroll', to: '/payroll', icon: Wallet, permission: [Permission.PAYROLL_VIEW] },
       { labelKey: 'layout.menu.expenses', to: '/expenses', icon: DollarSign, permission: [Permission.EXPENSES_VIEW] },
       { labelKey: 'layout.menu.pendingReceipts', to: '/pending-receipts', icon: ReceiptText, permission: [Permission.RECEIPTS_VIEW] },
+      { labelKey: 'layout.menu.registry', to: '/registry', icon: Landmark, permission: [Permission.REGISTRY_VIEW] },
     ],
   },
   {
@@ -76,6 +77,7 @@ export const navigation: NavGroup[] = [
       { labelKey: 'layout.menu.rooms', to: '/rooms', icon: DoorOpen, permission: [Permission.ROOMS_VIEW] },
       { labelKey: 'layout.menu.organization', to: '/organization', icon: Palette, permission: [Permission.ORGANIZATION_SETTINGS] },
       { labelKey: 'layout.menu.telegram', to: '/telegram', icon: Send, permission: [Permission.TELEGRAM_SETTINGS] },
+      { labelKey: 'layout.menu.registrySettings', to: '/registry/settings', icon: Landmark, permission: [Permission.REGISTRY_MANAGE] },
       { labelKey: 'layout.menu.auditLogs', to: '/audit-logs', icon: History, permission: [Permission.AUDIT_VIEW] },
     ],
   },

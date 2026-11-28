@@ -58,6 +58,7 @@ export default {
     subscriptions: 'Подписка',
     referrals: 'Рекомендации',
     telegram: 'Telegram',
+    registry: 'Госреестр',
     other: 'Другое',
   },
   detail: {

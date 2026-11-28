@@ -59,6 +59,10 @@ export interface StudentSummaryProfile {
   stopInfo?: StudentStopInfo | null
   centerId: number
   centerName?: string | null
+  /** State-registry mark as last entered. */
+  isRegistry?: boolean
+  /** This month is actually billed by the registry (center on + mark in effect). */
+  registryThisMonth?: boolean
   subject?: Subject | null
   /** Every subject, the primary one (`subject`) first. */
   subjects?: Subject[]
@@ -109,6 +113,10 @@ export interface StudentSummaryMonth {
   manualExcludedAmount?: number
   manualExcludedLessons?: number | null
   manualExcludedReason?: string | null
+  /** A state-registry month: the student owes nothing, the teacher's % comes from `registryAmount`. */
+  isRegistry?: boolean
+  /** Group price × lessons share — the base of the teacher's % in a registry month. */
+  registryAmount?: number
 }
 
 export interface StudentPaymentSummary {

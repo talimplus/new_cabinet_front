@@ -50,6 +50,10 @@ export function usePermissions() {
     canChangeStudentStatus: computed(() => can(Permission.STUDENTS_CHANGE_STATUS)),
     canManageDiscounts: computed(() => can(Permission.STUDENTS_DISCOUNTS)),
     canSetPersonalFee: computed(() => can(Permission.STUDENTS_PERSONAL_FEE)),
+    /** State-registry mark on a student (admin-only by default). */
+    canSetRegistry: computed(() => can(Permission.STUDENTS_REGISTRY)),
+    canViewRegistry: computed(() => can(Permission.REGISTRY_VIEW)),
+    canManageRegistry: computed(() => can(Permission.REGISTRY_MANAGE)),
     canTransferStudents: computed(() => can(Permission.STUDENTS_TRANSFER)),
 
     // ---- leads ----

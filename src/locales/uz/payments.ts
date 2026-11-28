@@ -48,6 +48,8 @@ export default {
     overdue: "MUDDATI O'TGAN",
     pendingAdmin: 'Admin tasdiqlashi kutilmoqda',
     handedOver: 'Tasdiqlash kutilmoqda',
+    registry: 'Reestr (davlat)',
+    registryHint: "Davlat reestridagi o'quvchi: bu oy uchun o'quvchidan pul olinmaydi, pulni davlat to'laydi",
   },
   buttons: {
     payFull: "To'liq to'lash",

@@ -1,6 +1,7 @@
 import { computed, ref } from 'vue'
 import { fetchStudentPaymentSummary } from '../api/student-card.api'
 import { fetchStudentById, updateStudent } from '../api/students.api'
+import { notifyRegistryChange } from '../utils/registry-notice'
 import { optionalRequest } from '@/shared/permissions/optional-request'
 import { useNotificationStore } from '@/stores/notification.store'
 import type { StudentPaymentSummary } from '../interfaces/student-summary.interface'
@@ -93,7 +94,7 @@ export function useStudentCard(studentId: () => number | null) {
     if (!id) return
     saving.value = true
     try {
-      await updateStudent(id, form)
+      notifyRegistryChange(await updateStudent(id, form))
       notify.success(t('common.saved'))
       editOpen.value = false
       editing.value = null

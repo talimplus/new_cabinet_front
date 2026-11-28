@@ -2,7 +2,10 @@
   <div class="flex flex-wrap items-center gap-1">
     <!-- The student handed the whole month over; only the admin's confirmation
          is missing — "To'lanmagan" here would read as an open debt. -->
-    <UiBadge v-if="handedOver" variant="warning">
+    <UiBadge v-if="payment.isRegistry" variant="info" :title="t('payments.chips.registryHint')">
+      {{ t('payments.chips.registry') }}
+    </UiBadge>
+    <UiBadge v-else-if="handedOver" variant="warning">
       <UiIcon :icon="Clock" :size="12" /> {{ t('payments.chips.handedOver') }}
     </UiBadge>
     <UiBadge v-else :variant="PAYMENT_STATUS_VARIANTS[payment.status]">
