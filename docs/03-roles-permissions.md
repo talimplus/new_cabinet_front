@@ -50,7 +50,7 @@ keys, `shared/permissions/` the endpoint table + matcher + `resolveHome`, and
 
 ---
 
-## 2. Permission catalog — all 69 keys
+## 2. Permission catalog — all 72 keys
 
 Source of truth: `GET /roles/permissions` (returns groups with `uz`/`ru` labels,
 which the `/roles` page renders directly — do not re-translate them locally).
@@ -196,6 +196,13 @@ which the `/roles` page renders directly — do not re-translate them locally).
 | `staffAttendance.viewOwn` | O'z davomatini ko'rish | Просмотр своей посещаемости |
 | `staffAttendance.view` | Barcha xodimlar davomatini ko'rish | Просмотр посещаемости всех сотрудников |
 | `staffAttendance.manage` | Davomatni tasdiqlash va qo'lda kiritish | Подтверждение и ручной ввод |
+
+### audit — Harakatlar jurnali / Журнал действий *(2026-11-28)*
+| Key | uz | ru |
+|---|---|---|
+| `audit.view` | Harakatlar jurnalini ko‘rish (kim, qachon, nimani o‘zgartirdi) | Просмотр журнала действий |
+
+Hech bir presetda yo'q — default faqat admin (`*`).
 
 ### teacher — O'qituvchi kabineti / Кабинет преподавателя
 | Key | uz | ru |
@@ -421,6 +428,7 @@ automatically (`01-api-integration.md` §2.6).
 | POST | `/syllabuses/:id/topics/:topicId/generate-content` | `syllabus.ai` | |
 | GET | `/teachers/me/today` | `teacher.today` | ⊕ |
 | GET | `/teachers/me/dashboard` | `teacher.dashboard` | |
+| GET | `/audit-logs` · `/audit-logs/:id` | `audit.view` | |
 | GET | `/telegram/settings` · PUT · bot-token · send-now | `telegram.settings` | |
 | GET | `/telegram/students/:studentId/link` | `students.view` | |
 | POST | `/telegram/students/:studentId/link/regenerate` | `students.update` | |
@@ -451,6 +459,7 @@ the page is open to any authenticated user.
 | `/statistics` | `statistics.view` |
 | `/today` | `teacher.today` |
 | `/my-dashboard` | `teacher.dashboard` |
+| `/audit-logs` | `audit.view` |
 | `/users` | `users.view` |
 | `/users/:id` (staff card) | `staffPerformance.view` |
 | `/my-performance` | `staffAttendance.viewOwn` |

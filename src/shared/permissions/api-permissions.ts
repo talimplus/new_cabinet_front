@@ -122,6 +122,10 @@ export const API_PERMISSIONS: ApiPermissionRule[] = [
   { method: POST, path: '/holidays', permissions: [Permission.SCHEDULE_MANAGE] },
   { method: DELETE, path: '/holidays/:id', permissions: [Permission.SCHEDULE_MANAGE] },
 
+  // ---- harakatlar jurnali (tashkilot bo'yicha, centerId yo'q) ----
+  { method: GET, path: '/audit-logs', permissions: [Permission.AUDIT_VIEW] },
+  { method: GET, path: '/audit-logs/:id', permissions: [Permission.AUDIT_VIEW] },
+
   // ---- attendance: kelmaganlar ro'yxati ----
   { method: GET, path: '/attendance/absences', permissions: [Permission.ATTENDANCE_VIEW], acceptsCenterId: true },
   { method: PUT, path: '/attendance/absences/:id/follow-up', permissions: [Permission.ATTENDANCE_MANAGE] },
@@ -184,6 +188,7 @@ export const API_PERMISSIONS: ApiPermissionRule[] = [
   { method: PUT, path: '/payments/pay-partial/:id', permissions: [Permission.PAYMENTS_CREATE] },
   { method: PUT, path: '/payments/pay-debt/student/:studentId', permissions: [Permission.PAYMENTS_CREATE] },
   { method: PUT, path: '/payments/calculate/:id', permissions: [Permission.PAYMENTS_RECALCULATE] },
+  { method: POST, path: '/payments/recalculate', permissions: [Permission.PAYMENTS_RECALCULATE], acceptsCenterId: true },
   { method: PUT, path: '/payments/preview-exclusion/:id', permissions: [Permission.PAYMENTS_EXCLUSION] },
   { method: PUT, path: '/payments/apply-exclusion/:id', permissions: [Permission.PAYMENTS_EXCLUSION] },
   { method: PUT, path: '/payments/confirm-receipts', permissions: [Permission.RECEIPTS_CONFIRM] },

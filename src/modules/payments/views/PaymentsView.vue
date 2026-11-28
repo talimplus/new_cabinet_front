@@ -11,13 +11,14 @@ import PaymentFilters from '../components/PaymentFilters.vue'
 import PaymentMonthTabs from '../components/PaymentMonthTabs.vue'
 import PaymentsTable from '../components/PaymentsTable.vue'
 import PaymentExportControls from '../components/PaymentExportControls.vue'
+import PaymentRecalcButton from '../components/PaymentRecalcButton.vue'
 import PaymentReceiptModals from '../components/PaymentReceiptModals.vue'
 import MarkAsPaidDialog from '../components/MarkAsPaidDialog.vue'
 import PartialPaymentModal from '../components/PartialPaymentModal.vue'
 
 const { t } = useI18n()
 
-const { canTakePayment, canExportPayments } = usePermissions()
+const { canTakePayment, canExportPayments, canRecalculatePayment } = usePermissions()
 const p = usePayments()
 const { checks, exporter } = p
 onMounted(p.init)
@@ -36,6 +37,7 @@ const onSearch = debounce((e: Event) => p.search((e.target as HTMLInputElement).
         </UiInput>
       </div>
       <PaymentExportControls v-if="canExportPayments" :exporter="exporter" />
+      <PaymentRecalcButton v-if="canRecalculatePayment" :reload="p.load" />
     </div>
 
     <PaymentFilters

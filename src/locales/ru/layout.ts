@@ -2,6 +2,7 @@ export default {
   allCenters: 'Все центры',
   menu: {
     holidays: 'Праздничные дни',
+    auditLogs: 'Журнал действий',
     absences: 'Пропуски занятий',
     statistics: 'Статистика',
     users: 'Сотрудники',

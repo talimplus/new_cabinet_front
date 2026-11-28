@@ -18,6 +18,7 @@ import type {
   ExclusionPreviewResponse,
 } from '../interfaces/payment-exclusion.interface'
 import type { PaginatedResponse } from '@/shared/interfaces/paginated.interface'
+import type { PaymentsRecalcResponse } from '../interfaces/payment-recalc.interface'
 
 export interface PaymentsExportFile {
   blob: Blob
@@ -125,5 +126,15 @@ export async function fetchPaymentReceipts(paymentId: number): Promise<PaymentCh
 /** GET /payments/receipt/{receiptId}/check — re-print a single receipt later. */
 export async function fetchReceiptCheck(receiptId: number): Promise<PaymentCheck> {
   const { data } = await http.get<PaymentCheck>(`/payments/receipt/${receiptId}/check`)
+  return data
+}
+
+/**
+ * POST /payments/recalculate — creates missing rows and recalculates every open
+ * payment of the last 3 months (the active center, or the whole organization).
+ * `GET /payments` no longer does this on each open.
+ */
+export async function recalculatePayments(): Promise<PaymentsRecalcResponse> {
+  const { data } = await http.post<PaymentsRecalcResponse>('/payments/recalculate')
   return data
 }

@@ -900,6 +900,31 @@ Row (verified live):
 ```
 A teacher sees only their own groups.
 
+### 5.7.3 Audit log — harakatlar jurnali (2026-11-28, verified live)
+
+Every data-changing request (POST/PUT/PATCH/DELETE) is written by a global
+backend interceptor; logins/logouts too. Organization-wide — **no `centerId`**.
+Previews and `/group-schedule/conflicts` are not logged; 401/403 never reach it.
+
+| Method | Path | Params | Response |
+|---|---|---|---|
+| GET | `/audit-logs` | `page, perPage` (≤100, default 30), `fromDate?, toDate?` (`YYYY-MM-DD`, inclusive), `actorId?`, `module?` (`AuditModule`), `action?` (`action`\|`update`\|`delete`\|`login`\|`logout`), `success?` (bool), `search?` (url / summary ILIKE, exact `entityId`) | `{ data, meta }` |
+| GET | `/audit-logs/{id}` | — | row + `handler, params, query, body, userAgent, centerId` |
+
+Row (verified live):
+```jsonc
+{ "id": 5, "createdAt": "2026-11-28T17:29:19.577Z",
+  "actor": { "id", "firstName", "lastName", "role" } | null,   // null — deleted user
+  "module": "holidays", "action": "action", "method": "POST",
+  "path": "/holidays", "url": "/holidays",
+  "summary": "Bayram kunini qo'shish" | null,                 // Swagger @ApiOperation
+  "entityId": "1" | null,         // route :id, or the created row's id
+  "statusCode": 201, "success": true, "errorMessage": null | "Validation Failed: {…}",
+  "ip": "127.0.0.1", "durationMs": 58 }
+// detail.body: request body; password/token/passport/jshshir → "[hidden]",
+// data: URLs → "[file N KB]", long strings/arrays truncated.
+```
+
 ### 5.8 Payments (18) — the largest surface
 
 | Method | Path | Params / Body | Response |
@@ -1031,6 +1056,16 @@ confirmed[], skipped[], failed[]`.
 
 **Who auto-confirms:** admin/super_admin payments are confirmed immediately;
 reception/manager payments create a **pending** receipt for an admin to confirm.
+
+### 5.8.1 Recalculate — "Yangilash" (2026-11-28)
+
+`GET /payments` no longer recalculates anything on open (that made the page slow).
+| Method | Path | Params | Response |
+|---|---|---|---|
+| POST | `/payments/recalculate` | `centerId?` ⊕ (admin; others pinned to own center) | `{ created, updated, deleted, durationMs }` |
+
+`payments.recalculate`. Creates missing rows and recalculates open rows of the last
+3 months; the backend also does this nightly (00:10). The page reloads the list after.
 
 ### 5.9 Expenses (5)
 | Method | Path | Params / Body |

@@ -1,5 +1,5 @@
 /**
- * Every permission key the backend catalog defines (18 groups / 67 keys),
+ * Every permission key the backend catalog defines (72 keys),
  * verified against `GET /roles/permissions` — see `docs/03-roles-permissions.md` §2.
  *
  * Authorization is **key-based, never role-based**: an admin can invent a role
@@ -111,6 +111,9 @@ export enum Permission {
   STAFF_ATTENDANCE_VIEW_OWN = 'staffAttendance.viewOwn',
   STAFF_ATTENDANCE_VIEW = 'staffAttendance.view',
   STAFF_ATTENDANCE_MANAGE = 'staffAttendance.manage',
+
+  // audit log
+  AUDIT_VIEW = 'audit.view',
 
   // teacher cabinet
   TEACHER_TODAY = 'teacher.today',

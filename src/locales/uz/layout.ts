@@ -2,6 +2,7 @@ export default {
   allCenters: 'Barcha filiallar',
   menu: {
     holidays: 'Bayram kunlari',
+    auditLogs: 'Harakatlar jurnali',
     absences: 'Darsga kelmaganlar',
     statistics: 'Statistika',
     users: 'Ishchilar',

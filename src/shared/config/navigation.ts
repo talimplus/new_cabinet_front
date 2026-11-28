@@ -2,7 +2,7 @@ import {
   CalendarDays, ChartColumn, LayoutDashboard, Users, Flag, BookOpen, CreditCard, Wallet,
   DollarSign, ReceiptText, ClipboardList, UserPlus, GraduationCap, Pause, Ban,
   CheckCheck, Coins, Building2, DoorOpen, Settings2, ShieldCheck, CalendarRange, UserCheck,
-  TrendingUp, Palette, Send, PhoneCall, CalendarOff, Briefcase,
+  TrendingUp, Palette, Send, PhoneCall, CalendarOff, Briefcase, History,
 } from '@/shared/icons'
 import { Permission } from '@/shared/enums/permission.enum'
 import { UserRole } from '@/shared/enums/user-role.enum'
@@ -76,6 +76,7 @@ export const navigation: NavGroup[] = [
       { labelKey: 'layout.menu.rooms', to: '/rooms', icon: DoorOpen, permission: [Permission.ROOMS_VIEW] },
       { labelKey: 'layout.menu.organization', to: '/organization', icon: Palette, permission: [Permission.ORGANIZATION_SETTINGS] },
       { labelKey: 'layout.menu.telegram', to: '/telegram', icon: Send, permission: [Permission.TELEGRAM_SETTINGS] },
+      { labelKey: 'layout.menu.auditLogs', to: '/audit-logs', icon: History, permission: [Permission.AUDIT_VIEW] },
     ],
   },
 ]

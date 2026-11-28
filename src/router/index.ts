@@ -118,6 +118,12 @@ const appChildren: RouteRecordRaw[] = [
     meta: { titleKey: 'layout.menu.holidays', permission: [Permission.SCHEDULE_VIEW] },
   },
   {
+    path: 'audit-logs',
+    name: 'audit-logs',
+    component: () => import('@/modules/audit-logs/views/AuditLogsView.vue'),
+    meta: { titleKey: 'layout.menu.auditLogs', permission: [Permission.AUDIT_VIEW] },
+  },
+  {
     path: 'absences',
     name: 'absences',
     component: () => import('@/modules/absences/views/AbsencesView.vue'),

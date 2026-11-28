@@ -171,6 +171,12 @@ export default {
     exportSuccess: 'Excel fayl yuklab olindi',
     exportError: "Excel faylni yuklashda xatolik",
     exportInvalidRange: "'Sanadan' 'sanagacha'dan keyin bo'lishi mumkin emas",
+    recalcDone: "Qayta hisoblandi: {updated} ta o'zgardi, {created} ta yangi qator",
+    recalcNoChanges: "Qayta hisoblandi — hamma summalar to'g'ri, o'zgarish yo'q",
+  },
+  recalc: {
+    button: 'Yangilash',
+    hint: "Oxirgi 3 oy to'lovlarini qayta hisoblash (narx, jadval, chegirma o'zgarishlari). Har kecha avtomatik ham bajariladi.",
   },
   validation: {
     amountGreaterThanZero: "Miqdor 0 dan katta bo'lishi kerak",

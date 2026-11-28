@@ -169,6 +169,12 @@ export default {
     exportSuccess: 'Excel-файл загружен',
     exportError: 'Ошибка при выгрузке в Excel',
     exportInvalidRange: "'С даты' не может быть позже 'по дату'",
+    recalcDone: 'Пересчитано: изменено {updated}, новых строк {created}',
+    recalcNoChanges: 'Пересчитано — все суммы верны, изменений нет',
+  },
+  recalc: {
+    button: 'Обновить',
+    hint: 'Пересчитать платежи за последние 3 месяца (изменения цены, расписания, скидок). Также выполняется автоматически каждую ночь.',
   },
   validation: {
     amountGreaterThanZero: 'Сумма должна быть больше 0',
