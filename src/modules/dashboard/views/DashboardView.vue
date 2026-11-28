@@ -9,6 +9,7 @@
     />
     <StatsSummary :lines="s.lines.value" :level="s.level.value" :label="o.period.label.value" :loading="o.loading.value" />
     <StatsMoneySection :data="o.data.value" :query="o.period.query.value" />
+    <StatsReceiptsSection :data="o.data.value" :query="o.period.query.value" />
     <StatsBillingCard :data="o.data.value" :query="o.period.query.value" />
     <StatsStudentsSection :data="o.data.value" :query="o.period.query.value" />
     <StatsTrendSection />
@@ -22,6 +23,7 @@ import { useStatsSummary } from '../composables/use-stats-summary'
 import DateRangeFilter from '../components/DateRangeFilter.vue'
 import StatsSummary from '../components/StatsSummary.vue'
 import StatsMoneySection from '../components/StatsMoneySection.vue'
+import StatsReceiptsSection from '../components/StatsReceiptsSection.vue'
 import StatsBillingCard from '../components/StatsBillingCard.vue'
 import StatsStudentsSection from '../components/StatsStudentsSection.vue'
 import StatsTrendSection from '../components/StatsTrendSection.vue'

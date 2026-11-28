@@ -43,6 +43,15 @@ export default {
     leftHint: 'Tushgan pul − xarajatlar − oyliklar',
     refunds: "Shu jumladan o'quvchilarga qaytarilgan {amount}",
   },
+  receipts: {
+    title: "Tasdiqlangan to'lovlar",
+    subtitle: "Tanlangan kunlarda o'quvchilardan qabul qilingan to'lovlar — admin tasdiqlagani va hali tasdiqlanmagani alohida",
+    confirmed: "Tasdiqlangan to'lovlar",
+    confirmedHint: "{count} ta to'lov · bosib ro'yxatini ko'ring",
+    pending: 'Tasdiq kutayotgan to‘lovlar',
+    pendingHint: "{count} ta to'lov qabul qilingan, admin hali tasdiqlamagan",
+    methodUnknown: "Usuli ko'rsatilmagan",
+  },
   billing: {
     title: "O'quvchilar to'lovi — {months}",
     subtitle:
