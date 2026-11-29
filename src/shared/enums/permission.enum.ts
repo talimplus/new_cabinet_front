@@ -118,6 +118,8 @@ export enum Permission {
   // state registry (davlat reestri)
   REGISTRY_VIEW = 'registry.view',
   REGISTRY_MANAGE = 'registry.manage',
+  /** Approve / reject registry marks set by staff without it. Admin-only by default. */
+  REGISTRY_APPROVE = 'registry.approve',
   /** Mark a student as state-registry (exempt from the monthly fee). Admin-only by default. */
   STUDENTS_REGISTRY = 'students.registry',
 

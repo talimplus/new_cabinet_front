@@ -20,7 +20,7 @@
         <UiSelect :model-value="form.referrerId" :options="referrers" :label="t('students.form.referrer')" :disabled="!form.centerId" @update:model-value="form.referrerId = toNum($event)" />
         <UiInput v-model="form.heardAboutUs" :label="t('students.form.heardAboutUs')" />
       </div>
-      <StudentRegistryField v-model="form.isRegistry" v-model:from="form.registryFrom" :center-id="form.centerId" :stored="storedRegistry" :can-edit="canSetRegistry" />
+      <StudentRegistryField v-model="form.isRegistry" v-model:from="form.registryFrom" :center-id="form.centerId" :stored="storedRegistry" :can-edit="canSetRegistry" :pending="editing?.registryRequest" :needs-approval="!canApproveRegistry" />
       <StudentGroupFeesField v-if="canSetPersonalFee && !form.isRegistry" v-model="form.groupFees" :groups="selectedGroups" :upcoming="upcomingFees" />
       <UiTextarea v-model="form.comment" :label="t('students.form.comment')" :rows="2" />
       <StudentIdentityFields v-model:passport-series="form.passportSeries" v-model:passport-number="form.passportNumber" v-model:jshshir="form.jshshir" />
@@ -53,7 +53,7 @@ import type { StudentForm } from '../interfaces/student-form.interface'
 const { t } = useI18n()
 
 /** Personal price is admin-only by default — reception typed the group price there by mistake. */
-const { canSetPersonalFee, canSetRegistry } = usePermissions()
+const { canSetPersonalFee, canSetRegistry, canApproveRegistry } = usePermissions()
 const props = defineProps<{
   modelValue: boolean
   editing: Student | null

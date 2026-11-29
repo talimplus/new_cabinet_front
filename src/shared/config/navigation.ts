@@ -3,6 +3,7 @@ import {
   DollarSign, ReceiptText, ClipboardList, UserPlus, GraduationCap, Pause, Ban,
   CheckCheck, Coins, Building2, DoorOpen, Settings2, ShieldCheck, CalendarRange, UserCheck,
   TrendingUp, Palette, Send, PhoneCall, CalendarOff, Briefcase, History, Landmark,
+  ClipboardCheck,
 } from '@/shared/icons'
 import { Permission } from '@/shared/enums/permission.enum'
 import { UserRole } from '@/shared/enums/user-role.enum'
@@ -52,6 +53,7 @@ export const navigation: NavGroup[] = [
       { labelKey: 'layout.menu.expenses', to: '/expenses', icon: DollarSign, permission: [Permission.EXPENSES_VIEW] },
       { labelKey: 'layout.menu.pendingReceipts', to: '/pending-receipts', icon: ReceiptText, permission: [Permission.RECEIPTS_VIEW] },
       { labelKey: 'layout.menu.registry', to: '/registry', icon: Landmark, permission: [Permission.REGISTRY_VIEW] },
+      { labelKey: 'layout.menu.registryRequests', to: '/registry/requests', icon: ClipboardCheck, permission: [Permission.REGISTRY_APPROVE] },
     ],
   },
   {

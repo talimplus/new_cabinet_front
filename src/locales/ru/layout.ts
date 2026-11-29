@@ -24,6 +24,7 @@ export default {
     telegram: 'Telegram-бот',
     registry: 'Госреестр',
     registrySettings: 'Настройка реестра',
+    registryRequests: 'Заявки в реестр',
     organization: 'Учебный центр',
     schedule: 'Расписание',
     syllabuses: 'Учебные планы',

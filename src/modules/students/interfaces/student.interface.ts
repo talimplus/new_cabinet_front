@@ -67,6 +67,11 @@ export interface Student {
   registryFrom?: string | null
   /** PUT/POST /students only — when the registry mark changed. */
   registry?: StudentRegistryChange | null
+  /**
+   * The mark waits for an approver (`registry.approve`): returned by POST/PUT when the
+   * saver lacks it, and by `GET /students/{id}` while pending. The mark itself is unchanged.
+   */
+  registryRequest?: StudentRegistryRequest | null
   /** The free window (`GET /students/{id}` only); null until the student has a group. */
   freeWindow?: FreeWindow | null
   /** `GET /students/{id}` only: the personal price in each current group. */
@@ -142,6 +147,19 @@ export interface StudentRegistryChange {
   effectiveFrom: string
   /** The paid months were left out (the admin said "no") — the registry starts the month after. */
   deferred: boolean
+}
+
+/** A registry mark waiting for approval. */
+export interface StudentRegistryRequest {
+  id: number
+  status: string
+  /** true — put on the registry, false — take off. */
+  isRegistry: boolean
+  /** YYYY-MM-DD */
+  fromDate: string
+  includePaidMonths: boolean
+  requestedBy: string | null
+  createdAt: string
 }
 
 /** One month the student already paid for since the chosen registry day. */

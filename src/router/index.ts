@@ -130,6 +130,12 @@ const appChildren: RouteRecordRaw[] = [
     meta: { titleKey: 'layout.menu.registry', permission: [Permission.REGISTRY_VIEW] },
   },
   {
+    path: 'registry/requests',
+    name: 'registry-requests',
+    component: () => import('@/modules/registry/views/RegistryRequestsView.vue'),
+    meta: { titleKey: 'layout.menu.registryRequests', permission: [Permission.REGISTRY_APPROVE] },
+  },
+  {
     path: 'registry/settings',
     name: 'registry-settings',
     component: () => import('@/modules/registry/views/RegistrySettingsView.vue'),

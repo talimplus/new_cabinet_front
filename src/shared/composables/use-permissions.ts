@@ -51,7 +51,9 @@ export function usePermissions() {
     canManageDiscounts: computed(() => can(Permission.STUDENTS_DISCOUNTS)),
     canSetPersonalFee: computed(() => can(Permission.STUDENTS_PERSONAL_FEE)),
     /** State-registry mark on a student (admin-only by default). */
-    canSetRegistry: computed(() => can(Permission.STUDENTS_REGISTRY)),
+    canSetRegistry: computed(() => can(Permission.STUDENTS_REGISTRY) || can(Permission.REGISTRY_APPROVE)),
+    /** Without it a registry mark goes to the approvers as a request. */
+    canApproveRegistry: computed(() => can(Permission.REGISTRY_APPROVE)),
     canViewRegistry: computed(() => can(Permission.REGISTRY_VIEW)),
     canManageRegistry: computed(() => can(Permission.REGISTRY_MANAGE)),
     canTransferStudents: computed(() => can(Permission.STUDENTS_TRANSFER)),

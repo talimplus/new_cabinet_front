@@ -1411,6 +1411,18 @@ Reestrdagi o'quvchining oylik to'lovini davlat qoplaydi (integratsiya yo'q). Ver
 - Payment rows: `isRegistry`, `registryAmount` (decimal string), `registryLessons`. A whole-month registry row is
   `amountDue 0`, `status paid`; a split month keeps the student's own part as `amountDue`. `/registry/month`
   students also carry `registryLessons`, `amountDue`, `amountPaid`, `refundedAmount` (paid in a registry month).
+- **Approval** (2026-11-29): a saver without `registry.approve` does not change the mark — `POST/PUT /students`
+  returns `registryRequest: { id, status: 'pending', isRegistry, fromDate, includePaidMonths, requestedBy, createdAt }`
+  (and `registry: null`, `isRegistry` unchanged); `GET /students/:id` returns the pending one (or `null`). One
+  pending per student — a new one cancels the old; an approver changing the mark directly cancels it too.
+  - `GET /registry/requests?status=pending|approved|rejected|cancelled&page&limit` ⊕ (`registry.approve`) →
+    `{ items: [{ id, studentId, studentName, studentPhone, groups, centerId, centerName, status, isRegistry,
+    currentIsRegistry, fromDate, includePaidMonths, paidMonths[], requestedBy, reviewedBy, createdAt, reviewedAt,
+    rejectReason }], total, page, limit }` — `paidMonths` only on pending "put on" rows.
+  - `GET /registry/requests/count` ⊕ → `{ pending }`.
+  - `POST /registry/requests/:id/approve` `{ includePaidMonths? }` (omitted — the requester's answer) →
+    `{ id, registry }`; center off → 422 `isRegistry` (the request stays pending); reviewed → 400.
+  - `POST /registry/requests/:id/reject` `{ reason? }` → `{ id, status: 'rejected' }`; reviewed → 400.
 - `GET /centers/all`: `registryEnabled` (the student form shows the checkbox only there; the settings page
   reloads the centers list after a toggle).
 - `GET /staff-salaries/forecast`: `groups[].registry`, `totals.registry`, `shares.registry` (already in the

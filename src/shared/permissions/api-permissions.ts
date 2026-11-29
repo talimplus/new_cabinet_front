@@ -96,7 +96,7 @@ export const API_PERMISSIONS: ApiPermissionRule[] = [
   { method: PUT, path: '/students/change-status/:id', permissions: [Permission.STUDENTS_CHANGE_STATUS] },
   { method: GET, path: '/students/:id/attendance', permissions: [Permission.ATTENDANCE_VIEW] },
   { method: GET, path: '/students/:id/reactivation', permissions: [Permission.STUDENTS_CHANGE_STATUS] },
-  { method: GET, path: '/students/:id/registry-check', permissions: [Permission.STUDENTS_REGISTRY] },
+  { method: GET, path: '/students/:id/registry-check', permissions: [Permission.STUDENTS_REGISTRY, Permission.REGISTRY_APPROVE] },
   { method: POST, path: '/students/:id/leave-group', permissions: [Permission.STUDENTS_CHANGE_STATUS] },
   { method: POST, path: '/students/:id/start-date/preview', permissions: [Permission.STUDENTS_CHANGE_STATUS, Permission.STUDENTS_UPDATE] },
   { method: POST, path: '/students/:id/personal-fee/clear/preview', permissions: [Permission.STUDENTS_PERSONAL_FEE] },
@@ -138,6 +138,10 @@ export const API_PERMISSIONS: ApiPermissionRule[] = [
   { method: GET, path: '/registry/months', permissions: [Permission.REGISTRY_VIEW], acceptsCenterId: true },
   { method: GET, path: '/registry/month', permissions: [Permission.REGISTRY_VIEW], acceptsCenterId: true },
   { method: PUT, path: '/registry/state-payments', permissions: [Permission.REGISTRY_MANAGE] },
+  { method: GET, path: '/registry/requests', permissions: [Permission.REGISTRY_APPROVE], acceptsCenterId: true },
+  { method: GET, path: '/registry/requests/count', permissions: [Permission.REGISTRY_APPROVE], acceptsCenterId: true },
+  { method: POST, path: '/registry/requests/:id/approve', permissions: [Permission.REGISTRY_APPROVE] },
+  { method: POST, path: '/registry/requests/:id/reject', permissions: [Permission.REGISTRY_APPROVE] },
 
   // ---- attendance: kelmaganlar ro'yxati ----
   { method: GET, path: '/attendance/absences', permissions: [Permission.ATTENDANCE_VIEW], acceptsCenterId: true },

@@ -10,6 +10,12 @@
         :hint="t('students.registry.fromHint')"
       />
     </div>
+    <p v-if="pending" class="ms-[30px] mt-2 rounded-md bg-warning-soft px-2 py-1.5 text-xs font-semibold text-warning">
+      {{ t(pending.isRegistry ? 'students.registry.pendingOn' : 'students.registry.pendingOff', { date: formatDate(pending.fromDate), by: pending.requestedBy ?? '—' }) }}
+    </p>
+    <p v-if="needsApproval && model !== stored" class="ms-[30px] mt-1 text-xs text-muted-foreground">
+      {{ t('students.registry.needsApproval') }}
+    </p>
     <p v-if="!centerEnabled" class="ms-[30px] mt-1 text-xs font-semibold text-warning">
       {{ t('students.registry.centerOff') }}
     </p>
@@ -27,6 +33,8 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { UiCheckbox, UiDatepicker } from '@/shared/components'
 import { useScopeStore } from '@/stores/scope.store'
+import { formatDate } from '@/shared/utils/format-date'
+import type { StudentRegistryRequest } from '../interfaces/student.interface'
 
 const { t } = useI18n()
 
@@ -36,6 +44,10 @@ interface Props {
   stored: boolean
   /** `students.registry` — without it the mark is only shown. */
   canEdit: boolean
+  /** A mark already waiting for approval. */
+  pending?: StudentRegistryRequest | null
+  /** No `registry.approve` — saving sends the change to an approver. */
+  needsApproval?: boolean
 }
 const props = defineProps<Props>()
 const model = defineModel<boolean>({ required: true })

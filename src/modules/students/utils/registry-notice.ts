@@ -9,10 +9,17 @@ import type { Student } from '../interfaces/student.interface'
  * months were left out the registry starts the month after — a warning, the
  * admin may have expected the chosen day.
  */
-export function notifyRegistryChange(saved: Pick<Student, 'registry' | 'isRegistry'> | null | undefined): void {
+export function notifyRegistryChange(
+  saved: Pick<Student, 'registry' | 'isRegistry' | 'registryRequest'> | null | undefined,
+): void {
+  const notify = useNotificationStore()
+  // No `registry.approve`: the mark waits for an approver, nothing changed yet.
+  if (saved?.registryRequest) {
+    notify.info(t('students.registry.requestSent'), 8000)
+    return
+  }
   const change = saved?.registry
   if (!change) return
-  const notify = useNotificationStore()
   // A mid-month day reads as a date, the 1st as the month.
   const from = change.effectiveFrom
   const month = from.endsWith('-01') ? formatMonthName(from) : formatDate(from)

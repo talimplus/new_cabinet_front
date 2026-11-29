@@ -24,6 +24,7 @@ export default {
     telegram: 'Telegram bot',
     registry: 'Davlat reestri',
     registrySettings: 'Reestr sozlamasi',
+    registryRequests: 'Reestr so\'rovlari',
     organization: "O'quv markazi",
     schedule: 'Dars jadvali',
     syllabuses: 'Kurs rejalari',

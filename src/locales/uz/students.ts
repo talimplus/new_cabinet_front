@@ -144,6 +144,10 @@ export default {
     deferred: "Pul to'langan oylar oddiy qoldi — reestr {month} dan hisoblanadi.",
     applied: "O'quvchi {month} dan davlat reestri bo'yicha hisoblanadi",
     removed: "Reestr belgisi olib tashlandi — o'quvchi {month} dan oddiy to'laydi",
+    needsApproval: "Saqlangach o'zgarish admin tasdig'iga yuboriladi — tasdiqlanmaguncha belgi o'zgarmaydi.",
+    requestSent: "Reestr o'zgarishi admin tasdig'iga yuborildi. Tasdiqlangach kuchga kiradi.",
+    pendingOn: "Tasdiqlash kutilmoqda: {date} dan reestrga kiritish ({by})",
+    pendingOff: "Tasdiqlash kutilmoqda: {date} dan reestrdan chiqarish ({by})",
   },
   form: {
     createTitle: "O'quvchi qo'shish",
