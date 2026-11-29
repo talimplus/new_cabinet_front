@@ -9,7 +9,7 @@ import type {
   StudentLeaveGroupForm,
   StudentLeaveGroupResponse,
 } from '../interfaces/student-leave-group.interface'
-import type { Student, StudentDetail } from '../interfaces/student.interface'
+import type { RegistryCheckResponse, Student, StudentDetail } from '../interfaces/student.interface'
 import type { StudentForm } from '../interfaces/student-form.interface'
 import type { StudentsParams } from '../interfaces/student-params.interface'
 import type { DeleteStudentResponse } from '../interfaces/student-delete.interface'
@@ -45,6 +45,12 @@ export async function fetchAllStudents(centerId?: number): Promise<Student[]> {
 
 export async function createStudent(form: StudentForm): Promise<Student> {
   const { data } = await http.post<Student>('/students', form)
+  return data
+}
+
+/** Months the student already paid for since `from` — asked before putting them on the registry. */
+export async function checkStudentRegistry(id: number, from: string): Promise<RegistryCheckResponse> {
+  const { data } = await http.get<RegistryCheckResponse>(`/students/${id}/registry-check`, { params: { from } })
   return data
 }
 

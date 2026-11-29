@@ -11,8 +11,9 @@
       <template #cell-name="{ row }">{{ (row as RegistryStudentRow).lastName }} {{ (row as RegistryStudentRow).firstName }}</template>
       <template #cell-groupFee="{ row }"><span class="font-mono">{{ formatSom((row as RegistryStudentRow).groupFee) }}</span></template>
       <template #cell-lessons="{ row }">
-        <span class="font-mono">{{ (row as RegistryStudentRow).lessonsBillable }}/{{ (row as RegistryStudentRow).lessonsPlanned }}</span>
+        <span class="font-mono">{{ (row as RegistryStudentRow).registryLessons }}/{{ (row as RegistryStudentRow).lessonsPlanned }}</span>
       </template>
+      <template #cell-studentPaid="{ row }"><RegistryStudentMoney :row="row as RegistryStudentRow" /></template>
       <template #cell-registryAmount="{ row }"><span class="font-mono">{{ formatSom((row as RegistryStudentRow).registryAmount) }}</span></template>
       <template #cell-teachers="{ row }">
         <span v-for="s in (row as RegistryStudentRow).teachers" :key="s.teacherId" class="block whitespace-nowrap">
@@ -29,6 +30,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { UiTable } from '@/shared/components'
+import RegistryStudentMoney from './RegistryStudentMoney.vue'
 import { formatSom } from '@/shared/utils/format-money'
 import type { TableColumn } from '@/shared/interfaces/table-column.interface'
 import type { RegistryStudentRow } from '../interfaces/registry.interface'
@@ -43,6 +45,7 @@ const columns = computed<TableColumn[]>(() => [
   { key: 'groupFee', label: t('registry.students.groupFee'), align: 'right' },
   { key: 'lessons', label: t('registry.students.lessons'), align: 'right' },
   { key: 'registryAmount', label: t('registry.students.amount'), align: 'right' },
+  { key: 'studentPaid', label: t('registry.students.studentPaid'), align: 'right' },
   { key: 'teachers', label: t('registry.students.teacher') },
   { key: 'teacherShare', label: t('registry.students.share'), align: 'right' },
 ])

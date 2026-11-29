@@ -1396,12 +1396,21 @@ Reestrdagi o'quvchining oylik to'lovini davlat qoplaydi (integratsiya yo'q). Ver
 | `GET /registry/month` ⊕ | `forMonth=YYYY-MM` | `{ forMonth, isCurrentMonth, totals, centers[], teachers[], students[] }` — `modules/registry/interfaces/registry.interface.ts` |
 | `PUT /registry/state-payments` | `{ centerId, forMonth: 'YYYY-MM', amount\|null, note? }` — `null` deletes; future month → 422 `forMonth` | `{ centerId, forMonth, amount }` |
 
-- Student: `isRegistry` on `POST/PUT /students` (needs `students.registry`; center off → 422 `isRegistry`).
-  Response then carries `registry: { effectiveFrom, deferred }` — `deferred` = money already taken this month, the
-  registry starts next month (front shows a warning toast).
+- Student: `isRegistry` + `registryFrom` (YYYY-MM-DD, any day — past too) on `POST/PUT /students` (needs
+  `students.registry`; center off → 422 `isRegistry`). Sent whenever the mark **or its day** changed; a removal
+  goes from `registryFrom` too. A mid-month day splits the month by lessons: the student pays the lessons before
+  it, the state the rest (`payments.registryLessons`).
+- `GET /students/:id/registry-check?from=YYYY-MM-DD` (`students.registry`) → `{ from, paidMonths: [{ forMonth, amount }] }`
+  — months since `from` the student already paid for. If any, the front asks; "yes" → `registryIncludePaid: true`
+  (the paid money becomes `refundedAmount` — refund or carry over), "no" → the registry starts the month after
+  the last paid one (`deferred: true`). `GET /students/:id` returns `registryFrom` (the current mark's day).
+  Response then carries `registry: { effectiveFrom: YYYY-MM-DD, deferred }`. Past months are re-billed and the
+  teacher's share lands in **that** month's earnings.
 - `GET /students`, `GET /students/:id`: `isRegistry`. `GET /payments/student/:id/summary`: profile
   `isRegistry` + `registryThisMonth`; months `isRegistry` + `registryAmount`.
-- Payment rows: `isRegistry`, `registryAmount` (decimal string). A registry row is `amountDue 0`, `status paid`.
+- Payment rows: `isRegistry`, `registryAmount` (decimal string), `registryLessons`. A whole-month registry row is
+  `amountDue 0`, `status paid`; a split month keeps the student's own part as `amountDue`. `/registry/month`
+  students also carry `registryLessons`, `amountDue`, `amountPaid`, `refundedAmount` (paid in a registry month).
 - `GET /centers/all`: `registryEnabled` (the student form shows the checkbox only there; the settings page
   reloads the centers list after a toggle).
 - `GET /staff-salaries/forecast`: `groups[].registry`, `totals.registry`, `shares.registry` (already in the

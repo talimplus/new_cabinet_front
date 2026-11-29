@@ -96,6 +96,7 @@ export const API_PERMISSIONS: ApiPermissionRule[] = [
   { method: PUT, path: '/students/change-status/:id', permissions: [Permission.STUDENTS_CHANGE_STATUS] },
   { method: GET, path: '/students/:id/attendance', permissions: [Permission.ATTENDANCE_VIEW] },
   { method: GET, path: '/students/:id/reactivation', permissions: [Permission.STUDENTS_CHANGE_STATUS] },
+  { method: GET, path: '/students/:id/registry-check', permissions: [Permission.STUDENTS_REGISTRY] },
   { method: POST, path: '/students/:id/leave-group', permissions: [Permission.STUDENTS_CHANGE_STATUS] },
   { method: POST, path: '/students/:id/start-date/preview', permissions: [Permission.STUDENTS_CHANGE_STATUS, Permission.STUDENTS_UPDATE] },
   { method: POST, path: '/students/:id/personal-fee/clear/preview', permissions: [Permission.STUDENTS_PERSONAL_FEE] },

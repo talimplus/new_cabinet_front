@@ -63,6 +63,8 @@ export interface Student {
   freeMonths?: number
   /** State-registry mark as last entered (the state pays; the student is not billed). */
   isRegistry?: boolean
+  /** `GET /students/{id}` only: the day (YYYY-MM-DD) the current mark started; null — never set. */
+  registryFrom?: string | null
   /** PUT/POST /students only — when the registry mark changed. */
   registry?: StudentRegistryChange | null
   /** The free window (`GET /students/{id}` only); null until the student has a group. */
@@ -136,8 +138,22 @@ export interface StudentGroupFee {
 
 /** Returned by POST/PUT /students when `isRegistry` changed. */
 export interface StudentRegistryChange {
-  /** `YYYY-MM-01` — the month the mark takes effect. */
+  /** `YYYY-MM-DD` — the day the mark takes effect. */
   effectiveFrom: string
-  /** Money was already taken this month — the registry starts next month. */
+  /** The paid months were left out (the admin said "no") — the registry starts the month after. */
   deferred: boolean
+}
+
+/** One month the student already paid for since the chosen registry day. */
+export interface RegistryPaidMonth {
+  /** YYYY-MM-01 */
+  forMonth: string
+  /** Confirmed + pending money for that month. */
+  amount: number
+}
+
+/** GET /students/{id}/registry-check?from=YYYY-MM-DD */
+export interface RegistryCheckResponse {
+  from: string
+  paidMonths: RegistryPaidMonth[]
 }

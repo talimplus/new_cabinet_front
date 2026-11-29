@@ -1,18 +1,21 @@
 import { t } from '@/locales'
 import { useNotificationStore } from '@/stores/notification.store'
 import { formatMonthName } from '@/shared/utils/format-month'
+import { formatDate } from '@/shared/utils/format-date'
 import type { Student } from '../interfaces/student.interface'
 
 /**
- * After a save: tell when the state-registry mark takes effect. When money was
- * already taken this month the month stays paid and the registry starts next
- * month — that is a warning, the admin may have expected "from today".
+ * After a save: tell when the state-registry mark takes effect. When the paid
+ * months were left out the registry starts the month after — a warning, the
+ * admin may have expected the chosen day.
  */
 export function notifyRegistryChange(saved: Pick<Student, 'registry' | 'isRegistry'> | null | undefined): void {
   const change = saved?.registry
   if (!change) return
   const notify = useNotificationStore()
-  const month = formatMonthName(change.effectiveFrom)
+  // A mid-month day reads as a date, the 1st as the month.
+  const from = change.effectiveFrom
+  const month = from.endsWith('-01') ? formatMonthName(from) : formatDate(from)
   if (change.deferred) {
     notify.warning(t('students.registry.deferred', { month }), 8000)
   } else if (saved?.isRegistry) {

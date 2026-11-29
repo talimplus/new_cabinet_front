@@ -2,6 +2,14 @@
   <div v-if="visible" class="rounded-lg border border-border bg-surface-muted p-3">
     <UiCheckbox v-model="model" :label="t('students.registry.label')" :disabled="!canEdit" />
     <p class="ms-[30px] mt-1 text-xs text-muted-foreground">{{ t('students.registry.hint') }}</p>
+    <div v-if="(model || stored) && canEdit" class="ms-[30px] mt-2 max-w-xs">
+      <UiDatepicker
+        v-model="from"
+        :clearable="false"
+        :label="t(model ? 'students.registry.fromLabel' : 'students.registry.offFromLabel')"
+        :hint="t('students.registry.fromHint')"
+      />
+    </div>
     <p v-if="!centerEnabled" class="ms-[30px] mt-1 text-xs font-semibold text-warning">
       {{ t('students.registry.centerOff') }}
     </p>
@@ -17,7 +25,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { UiCheckbox } from '@/shared/components'
+import { UiCheckbox, UiDatepicker } from '@/shared/components'
 import { useScopeStore } from '@/stores/scope.store'
 
 const { t } = useI18n()
@@ -31,6 +39,8 @@ interface Props {
 }
 const props = defineProps<Props>()
 const model = defineModel<boolean>({ required: true })
+/** The day the mark is set / removed from (past days allowed — the months are re-billed). */
+const from = defineModel<Date | null>('from', { required: true })
 
 const scope = useScopeStore()
 const centerEnabled = computed(

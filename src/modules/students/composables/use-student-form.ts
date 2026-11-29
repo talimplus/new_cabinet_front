@@ -1,4 +1,4 @@
-import { computed, reactive, ref } from 'vue'
+import { computed, reactive, ref, watch } from 'vue'
 import { useStudentOptions } from './use-student-options'
 import { WeekDay } from '@/modules/groups/enums/week-day.enum'
 import { StudentPreferredTime } from '../enums/student-preferred-time.enum'
@@ -44,6 +44,14 @@ interface StudentFormState extends DiscountState {
   groupJoinedAt: Date | null
   /** State registry mark. */
   isRegistry: boolean
+  /** The day the mark is set / removed from. */
+  registryFrom: Date | null
+}
+
+/** Default registry day: the 1st of this month. */
+function monthStart(): Date {
+  const d = new Date()
+  return new Date(d.getFullYear(), d.getMonth(), 1)
 }
 
 function blankState(centerId: number | null): StudentFormState {
@@ -53,6 +61,7 @@ function blankState(centerId: number | null): StudentFormState {
     preferredDays: [], centerId, groupIds: [], subjectIds: [],
     passportSeries: '', passportNumber: '', jshshir: '', comment: '', groupJoinedAt: new Date(),
     isRegistry: false,
+    registryFrom: monthStart(),
     ...blankDiscount(),
   }
 }
@@ -77,6 +86,8 @@ export function useStudentForm(
   let storedFees: Record<number, number> = {}
   /** The registry mark when the form opened — only a change is sent. */
   const storedRegistry = ref(false)
+  /** YYYY-MM-DD the stored mark started (null — none). */
+  let storedRegistryFrom: string | null = null
   /** Upcoming prices (set in a paid month, start next month) — for the field hints. */
   const upcomingFees = ref<Record<number, { fee: number; from: string }>>({})
   const errors = reactive<Record<string, string>>({})
@@ -134,6 +145,7 @@ export function useStudentForm(
     hadDiscount.value = false
     storedFees = {}
     storedRegistry.value = !!editing?.isRegistry
+    storedRegistryFrom = editing?.isRegistry ? (editing.registryFrom ?? null) : null
     upcomingFees.value = {}
     originalGroupIds.value = [...(editing?.groupIds ?? [])]
     removableGroupIds.value = [...(editing?.removableGroupIds ?? [])]
@@ -174,6 +186,7 @@ export function useStudentForm(
     form.jshshir = editing.jshshir ?? ''
     form.comment = editing.comment ?? ''
     form.isRegistry = !!editing.isRegistry
+    form.registryFrom = parseDate(storedRegistryFrom) ?? monthStart()
     const discount = discountFromStudent(editing)
     Object.assign(form, discount)
     baseline = { enabled: discount.discountEnabled, freeMonths: discount.freeMonths }
@@ -240,9 +253,7 @@ export function useStudentForm(
       payload.groupJoinedAt = joined
     }
     applyFee(payload)
-    if (canSetRegistry() && form.isRegistry !== storedRegistry.value) {
-      payload.isRegistry = form.isRegistry
-    }
+    applyRegistry(payload)
 
     // Identity: passport and jshshir are mutually exclusive.
     if (form.jshshir.trim()) {
@@ -269,6 +280,28 @@ export function useStudentForm(
       .filter((g) => g.monthlyFee !== (storedFees[g.groupId] ?? 0))
     if (changed.length) payload.groupFees = changed
   }
+
+  /**
+   * The mark goes with its day whenever either changed. The date matters for a
+   * removal too — leaving it on the stored start would remove the whole period.
+   */
+  function applyRegistry(payload: StudentForm): void {
+    if (!canSetRegistry()) return
+    const from = toDateString(form.registryFrom) || toDateString(monthStart())
+    const dateChanged = form.isRegistry && from !== storedRegistryFrom
+    if (form.isRegistry === storedRegistry.value && !dateChanged) return
+    payload.isRegistry = form.isRegistry
+    payload.registryFrom = from
+  }
+
+  // Toggling the mark resets the day: back to the stored start, otherwise this month.
+  watch(
+    () => form.isRegistry,
+    (on) => {
+      const back = on && on === storedRegistry.value ? parseDate(storedRegistryFrom) : null
+      form.registryFrom = back ?? monthStart()
+    },
+  )
 
   /**
    * Hidden select → nothing sent, the stored subjects stay. Shown on edit →

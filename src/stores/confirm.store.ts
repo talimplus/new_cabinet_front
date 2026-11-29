@@ -5,6 +5,8 @@ export interface ConfirmRequest {
   title: string
   message: string
   confirmLabel?: string
+  /** For a yes/no question where cancelling is the "no" answer. */
+  cancelLabel?: string
   /** `danger` for destructive actions; `primary` otherwise. */
   variant?: 'danger' | 'primary'
 }
@@ -32,7 +34,7 @@ export const useConfirmStore = defineStore('confirm', () => {
 
   function ask(req: ConfirmRequest): Promise<boolean> {
     settle(false)
-    Object.assign(state, { confirmLabel: undefined, variant: 'primary' }, req, { open: true })
+    Object.assign(state, { confirmLabel: undefined, cancelLabel: undefined, variant: 'primary' }, req, { open: true })
     return new Promise<boolean>((resolve) => {
       resolver = resolve
     })

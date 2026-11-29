@@ -65,7 +65,14 @@ export interface RegistryStudentRow {
   groupFee: number
   lessonsPlanned: number
   lessonsBillable: number
+  /** Lessons on the registry — fewer than `lessonsBillable` when the mark starts mid-month. */
+  registryLessons: number
   registryAmount: number
+  /** The student's own part of a split month. */
+  amountDue: number
+  amountPaid: number
+  /** Money the student paid for a month that went on the registry — overpaid (refund / carry over). */
+  refundedAmount: number
   teachers: RegistryTeacherShare[]
   teacherShare: number
 }

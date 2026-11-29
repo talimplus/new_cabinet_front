@@ -442,6 +442,7 @@ automatically (`01-api-integration.md` §2.6).
 | GET | `/registry/settings` | `registry.view` ∨ `registry.manage` | ⊕ |
 | PUT | `/registry/settings` | `registry.manage` | |
 | GET | `/registry/months` · `/registry/month` | `registry.view` | ⊕ |
+| GET | `/students/:id/registry-check` | `students.registry` | |
 | PUT | `/registry/state-payments` | `registry.manage` | |
 | GET | `/telegram/settings` · PUT · bot-token · send-now | `telegram.settings` | |
 | GET | `/telegram/students/:studentId/link` | `students.view` | |

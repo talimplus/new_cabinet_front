@@ -50,10 +50,14 @@ export interface StudentForm {
   /** First N months free; sent only when it differs from the stored value (0 on create is omitted). */
   freeMonths?: number
   /**
-   * State registry; sent only when it changed (`students.registry`). Set →
-   * from this month (next month when money was already taken), cleared → this month.
+   * State registry; sent only when the mark or its day changed (`students.registry`),
+   * always together with `registryFrom`.
    */
   isRegistry?: boolean
+  /** YYYY-MM-DD — the day the mark is set or removed from (any day, past too). */
+  registryFrom?: string
+  /** The admin agreed to put the already paid months on the registry too (the money becomes overpaid). */
+  registryIncludePaid?: boolean
   discountPeriods?: DiscountPeriodForm[]
   status?: StudentStatus
   centerId?: number

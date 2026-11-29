@@ -4,6 +4,7 @@
     :title="confirm.state.title"
     :message="confirm.state.message"
     :confirm-label="confirm.state.confirmLabel"
+    :cancel-label="confirm.state.cancelLabel"
     :variant="confirm.state.variant"
     @confirm="confirm.accept"
     @cancel="confirm.cancel"
