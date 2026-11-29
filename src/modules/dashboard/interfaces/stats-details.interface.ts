@@ -19,7 +19,20 @@ export interface StatsDetailsResponse<T> {
   toDate: string
   data: T[]
   meta: PaginationMeta
-  summary: { count: number; amount: number }
+  summary: StatsDetailsSummary
+}
+
+/** Income page only: how much of it arrived in which month (`YYYY-MM`). */
+export interface StatsReceivedMonth {
+  month: string
+  count: number
+  amount: number
+}
+
+export interface StatsDetailsSummary {
+  count: number
+  amount: number
+  byReceivedMonth?: StatsReceivedMonth[]
 }
 
 export interface StatsIncomeRow {
@@ -36,6 +49,8 @@ export interface StatsIncomeRow {
   groupName: string | null
   /** `YYYY-MM` — the month the money paid for. */
   forMonth: string
+  /** `date` lies outside `forMonth` — paid late (or in advance). */
+  otherMonth: boolean
   receivedBy: string | null
 }
 

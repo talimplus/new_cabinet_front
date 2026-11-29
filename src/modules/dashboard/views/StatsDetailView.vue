@@ -11,6 +11,12 @@
     <p v-if="d.kind.value === StatsDetailKind.DEBTS" class="rounded-md bg-info-soft px-3 py-2 text-xs text-info">
       {{ t('statistics.detail.debts.monthsNote') }}
     </p>
+    <IncomeReceivedMonths
+      v-if="d.kind.value === StatsDetailKind.INCOME && d.summary.value.byReceivedMonth"
+      :months="d.summary.value.byReceivedMonth"
+      :from-date="d.answered.value.fromDate"
+      :to-date="d.answered.value.toDate"
+    />
     <UiTabs v-if="d.tabs.value.length" :tabs="d.tabs.value" :model-value="d.tab.value" @update:model-value="d.setTab" />
     <div class="sm:max-w-xs">
       <UiInput type="search" :model-value="d.filters.search" :placeholder="t(searchKey)" @input="onSearch">
@@ -35,6 +41,7 @@ import { useStatsDetails } from '../composables/use-stats-details'
 import StatsDetailHeader from '../components/StatsDetailHeader.vue'
 import DateRangeFilter from '../components/DateRangeFilter.vue'
 import IncomeDetailTable from '../components/detail/IncomeDetailTable.vue'
+import IncomeReceivedMonths from '../components/detail/IncomeReceivedMonths.vue'
 import ExpensesDetailTable from '../components/detail/ExpensesDetailTable.vue'
 import SalariesDetailTable from '../components/detail/SalariesDetailTable.vue'
 import StudentsDetailTable from '../components/detail/StudentsDetailTable.vue'

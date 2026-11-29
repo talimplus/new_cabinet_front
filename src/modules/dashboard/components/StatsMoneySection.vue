@@ -20,6 +20,9 @@
         >
           {{ t('statistics.money.pending', { amount: formatSom(data.pending.amount), count: data.pending.count }) }}
         </RouterLink>
+        <RouterLink v-if="data && data.income.otherMonthAmount > 0" :to="detailLink(StatsDetailKind.INCOME, query)" class="mt-1 text-xs text-muted-foreground hover:underline">
+          {{ t('statistics.money.incomeOtherMonth', { amount: formatSom(data.income.otherMonthAmount), count: data.income.otherMonthCount }) }}
+        </RouterLink>
       </UiStatTile>
       <UiStatTile
         :label="t('statistics.money.expenses')"

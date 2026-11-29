@@ -89,6 +89,8 @@ export function useStatsDetails() {
   const rows = computed(() => res.value?.data ?? [])
   const totalPages = computed(() => res.value?.meta.totalPages ?? 1)
   const summary = computed(() => res.value?.summary ?? { count: 0, amount: 0 })
+  /** The period the backend actually answered for (`YYYY-MM-DD`). */
+  const answered = computed(() => ({ fromDate: res.value?.fromDate ?? '', toDate: res.value?.toDate ?? '' }))
 
-  return { kind, filters, period, loading, rows, totalPages, summary, tabs, tab, load, setTab, setSearch, setPage }
+  return { kind, filters, period, loading, rows, totalPages, summary, answered, tabs, tab, load, setTab, setSearch, setPage }
 }

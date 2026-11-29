@@ -14,8 +14,12 @@ export interface StatsMethodAmount extends StatsAmountCount {
   method: string
 }
 
+/** Booked to the month the money paid FOR (an October debt paid in November counts in October). */
 export interface StatsIncome extends StatsAmountCount {
   byMethod: StatsMethodAmount[]
+  /** Of it: received in another month (late or prepaid). */
+  otherMonthAmount: number
+  otherMonthCount: number
 }
 
 export interface StatsSalaries extends StatsAmountCount {

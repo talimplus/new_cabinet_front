@@ -1378,9 +1378,9 @@ All `statistics.view`, `acceptsCenterId: true`. Verified against the live API.
 
 | Endpoint | Params | Response |
 |---|---|---|
-| `GET /statistics/overview` | `fromDate`, `toDate` (`YYYY-MM-DD`, inclusive; default — current month) | `StatsOverviewResponse`: `income` (confirmed receipts by paid day, `byMethod`), `pending`, `refunds`, `expenses`, `salaries` (+`salaryAmount`/`advanceAmount`), `balance`, `billing` (months the range touches: due/paid/pending/collectable + counts, `debtorsCount`), `students` (`active` now; `started`/`registered`/`stopped` in range), `billingFromMonth/ToMonth` |
-| `GET /statistics/trend` | `months` = 3/6/12/24 | `{ points: [{ month, income, charged, students, started, stopped }] }` — independent of the page period |
-| `GET /statistics/details/:kind` | `kind` ∈ `income\|expenses\|salaries\|students\|debts`; range + `page`, `perPage`, `search`; income `status=confirmed\|pending`; students `kind=active\|started\|registered\|stopped` | `{ fromDate, toDate, data[], meta, summary: { count, amount } }` — row shapes in `modules/dashboard/interfaces/stats-details.interface.ts` |
+| `GET /statistics/overview` | `fromDate`, `toDate` (`YYYY-MM-DD`, inclusive; default — current month) | `StatsOverviewResponse`: `income` (confirmed receipts booked to the month they paid FOR — paid in its own month → that day, otherwise the 1st of that month; `byMethod`, `otherMonthAmount/Count`), `pending`, `refunds`, `expenses`, `salaries` (+`salaryAmount`/`advanceAmount`), `balance`, `billing` (months the range touches: due/paid/pending/collectable + counts, `debtorsCount`), `students` (`active` now; `started`/`registered`/`stopped` in range), `billingFromMonth/ToMonth` |
+| `GET /statistics/trend` | `months` = 3/6/12/24 | `{ points: [{ month, income, charged, students, started, stopped }] }` — `income` by the month paid for; independent of the page period |
+| `GET /statistics/details/:kind` | `kind` ∈ `income\|expenses\|salaries\|students\|debts`; range + `page`, `perPage`, `search`; income `status=confirmed\|pending`; students `kind=active\|started\|registered\|stopped` | `{ fromDate, toDate, data[], meta, summary: { count, amount } }` (income adds row `otherMonth` and `summary.byReceivedMonth: [{ month: 'YYYY-MM', count, amount }]`) — row shapes in `modules/dashboard/interfaces/stats-details.interface.ts` |
 
 Frontend: `/` (statistics) and `/statistics/:kind` (inner pages). The period lives in `?from=&to=` and is carried into the inner page; the trend switch is `?trend=6|12`.
 

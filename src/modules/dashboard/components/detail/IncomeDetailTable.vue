@@ -1,6 +1,9 @@
 <template>
   <UiTable :columns="columns" :rows="rows" :loading="loading" :empty-text="t('statistics.detail.empty')" :row-click="rowClick">
-    <template #cell-date="{ row }"><span class="font-mono whitespace-nowrap">{{ formatDate(r(row).date) }}</span></template>
+    <template #cell-date="{ row }">
+      <span class="font-mono whitespace-nowrap">{{ formatDate(r(row).date) }}</span>
+      <UiBadge v-if="r(row).otherMonth" variant="warning" class="ms-1">{{ t('statistics.detail.income.otherMonth') }}</UiBadge>
+    </template>
     <template #cell-student="{ row }">
       <span class="font-medium">{{ r(row).studentName }}</span>
       <span class="block text-xs text-muted-foreground">{{ r(row).groupName ?? '—' }}</span>
@@ -15,7 +18,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { UiTable } from '@/shared/components'
+import { UiBadge, UiTable } from '@/shared/components'
 import { formatDate } from '@/shared/utils/format-date'
 import { formatMonth } from '@/shared/utils/format-month'
 import { formatSom } from '@/shared/utils/format-money'
