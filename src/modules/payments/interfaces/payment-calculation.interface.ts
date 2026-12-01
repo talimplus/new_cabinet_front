@@ -9,6 +9,10 @@ export interface PaymentCalculationResponse {
   lessonsBillable: number
   lessonsExcused?: number
   discountPercent: number
+  /** Fixed-amount discount per full month (0 — none). */
+  discountAmountMonthly?: number
+  /** Its share for this month's billable lessons (what was subtracted). */
+  discountAmountApplied?: number
   amountDue: number
   currentAmountDue: number
   difference: number

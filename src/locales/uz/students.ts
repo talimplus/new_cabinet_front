@@ -80,6 +80,9 @@ export default {
     sure: 'Qaytish ehtimoli 100%',
   },
   dialog: {
+    finishDate: "O'qishni qachon tugatgan?",
+    finishDateHint:
+      "O'tgan sana bo'lishi mumkin. Shu kundan boshlab darslar to'lovga kirmaydi (ortiqcha to'langan pul qaytariladigan bo'ladi). Shu kundan keyin qatnashgan darsi bo'lsa, hisob o'sha darsdan keyingi kundan to'xtaydi.",
     stopDate: "O'qishni qachon to'xtatgan?",
     stopDateHint:
       "O'tgan sana bo'lishi mumkin. Shu kundan boshlab darslar to'lovga kirmaydi (ortiqcha to'langan pul qaytariladigan bo'ladi). Shu kundan keyin «keldi», «kechikdi» yoki «sababli» davomat bo'lsa, to'xtatib bo'lmaydi.",
@@ -174,6 +177,8 @@ export default {
     freeMonthsHint:
       "O'quvchining birinchi darsi kunidan boshlab shuncha oy to'lov olinmaydi (barcha fanlari bo'yicha). Masalan 17-oktabrda boshlasa, 1 oy — 16-noyabrgacha tekin, 17-noyabrdan to'lov hisoblanadi.",
     freeWindow: 'Tekin davr: {from} – {to}',
+    periodsHint:
+      "Tugash oyi davrga kirmaydi: oktabr → noyabr = faqat oktabr. Davrlar yoqilsa doimiy chegirma olib tashlanadi (shu oy to'langan bo'lsa — keyingi oydan).",
     byPeriods: "Periodlar bo'yicha",
     percentShort: 'Foiz %',
     discountPercentShort: 'Chegirma %',

@@ -289,7 +289,8 @@ describe('useStudentForm', () => {
         { percent: 10, fromMonth: '2026-01', toMonth: '2026-06', reason: 'Aksiya' },
         { amount: 20000, groupId: 12, fromMonth: '2026-07', reason: 'Ikki fan' },
       ])
-      expect('baseDiscounts' in payload).toBe(false)
+      // Periods replace the permanent discount the student had (removed by the month rule).
+      expect(payload.baseDiscounts).toEqual([])
     })
   })
 

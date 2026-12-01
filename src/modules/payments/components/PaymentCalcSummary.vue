@@ -14,7 +14,12 @@
     </div>
     <div class="flex justify-between">
       <span class="text-muted-foreground">{{ t('payments.dialog.discount') }}</span>
-      <span class="font-mono">{{ calc.discountPercent }}%</span>
+      <span class="font-mono">
+        <template v-if="calc.discountPercent">{{ calc.discountPercent }}%</template>
+        <template v-if="calc.discountPercent && calc.discountAmountApplied"> + </template>
+        <template v-if="calc.discountAmountApplied">{{ formatSom(calc.discountAmountApplied) }}</template>
+        <template v-if="!calc.discountPercent && !calc.discountAmountApplied">0%</template>
+      </span>
     </div>
     <div class="my-2 border-t border-border"></div>
     <div class="flex justify-between">

@@ -22,6 +22,7 @@
     </div>
     <p class="text-xs text-muted-foreground">{{ t('students.form.discountHint') }}</p>
     <p v-if="!usePeriods" class="text-xs text-muted-foreground">{{ t('students.form.discountChangeHint') }}</p>
+    <p v-else class="text-xs text-muted-foreground">{{ t('students.form.periodsHint') }}</p>
   </div>
 </template>
 

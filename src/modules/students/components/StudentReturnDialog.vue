@@ -2,6 +2,7 @@
   <UiModal :model-value="modelValue" :title="t('students.dialog.reasonTitle')" size="sm" @update:model-value="emit('update:modelValue', $event)">
     <div class="space-y-4">
       <UiSelect
+        v-if="!isFinish"
         :model-value="likelihood"
         :options="options"
         :label="t('students.dialog.returnTitle')"
@@ -15,8 +16,8 @@
         :clearable="false"
         :max-date="new Date()"
         :min-date="branding.openedOn"
-        :label="t('students.dialog.stopDate')"
-        :hint="t('students.dialog.stopDateHint')"
+        :label="t(isFinish ? 'students.dialog.finishDate' : 'students.dialog.stopDate')"
+        :hint="t(isFinish ? 'students.dialog.finishDateHint' : 'students.dialog.stopDateHint')"
         :error="error"
       />
       <UiTextarea v-model="comment" :label="t('students.dialog.comment')" :rows="3" />
@@ -40,7 +41,7 @@ import { ReturnLikelihood, RETURN_LIKELIHOOD_LABEL_KEYS } from '../enums/return-
 
 const { t } = useI18n()
 
-/** `status` — STOPPED also asks the day the student stopped (may be past). */
+/** `status` — STOPPED / FINISHED also ask the day billing stops (may be past). */
 const props = defineProps<{ modelValue: boolean; status?: StudentStatus | null; error?: string }>()
 const emit = defineEmits<{
   'update:modelValue': [value: boolean]
@@ -48,7 +49,8 @@ const emit = defineEmits<{
 }>()
 
 const branding = useBrandingStore()
-const isStop = computed(() => props.status === StudentStatus.STOPPED)
+const isFinish = computed(() => props.status === StudentStatus.FINISHED)
+const isStop = computed(() => props.status === StudentStatus.STOPPED || isFinish.value)
 const stopDate = ref<Date | null>(new Date())
 
 const likelihood = ref<ReturnLikelihood | null>(null)

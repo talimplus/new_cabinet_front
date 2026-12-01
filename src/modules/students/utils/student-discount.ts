@@ -139,6 +139,10 @@ export function applyDiscount(
         return row
       })
     if (periods.length) payload.discountPeriods = periods
+    // Periods mode replaces the permanent discount (the form shows one or the
+    // other): a permanent discount the student had is removed by the usual
+    // month rule, otherwise both would silently add up.
+    if (state.baseDiscounts.some((r) => (toNumber(r.value) ?? 0) > 0)) payload.baseDiscounts = []
     return
   }
   const rows = state.baseDiscounts

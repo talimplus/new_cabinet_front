@@ -221,7 +221,7 @@ export function useStudents(
       start.openForActivate(student)
       return
     }
-    if (next === StudentStatus.STOPPED || next === StudentStatus.IGNORED) {
+    if (next === StudentStatus.STOPPED || next === StudentStatus.IGNORED || next === StudentStatus.FINISHED) {
       returnDialog.open = true
       returnDialog.student = student
       returnDialog.status = next

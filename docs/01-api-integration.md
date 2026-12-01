@@ -1618,3 +1618,15 @@ verify before implementing (`api-integration` skill).
 
 **Companion docs:** `02-migration-matrix.md` (what is still missing in the
 rebuild) · `03-roles-permissions.md` (the full permission model).
+
+### Billing audit changes (2026-12-01)
+
+- `PUT /payments/calculate/:id` also returns `discountAmountMonthly` (fixed
+  discount per full month) and `discountAmountApplied` (its share for this
+  month's lessons) — `PaymentCalcSummary` shows percent and/or amount.
+- `PUT /students/change-status/:id?status=finished` accepts `stopDate`
+  (YYYY-MM-DD, past allowed, default today) like `stopped`; billing stops that
+  day (or the day after the last attended lesson). No `returnLikelihood`.
+- Student form, periods mode: sends `baseDiscounts: []` when the student had a
+  permanent discount — periods replace it. Overlapping periods of one group → 422
+  `discountPeriods`; legacy `discountPercent` + `discountAmount` together → 422.
