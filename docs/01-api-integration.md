@@ -878,6 +878,14 @@ lessons leave both planned and billable counts). The journal response
 Payments list rows: `discountAmountApplied` — a fixed discount not tied to a
 subject is taken **once** per student per month, on the main group's row only
 (0 on the others). Student summary months carry `discountPercent` / `discountAmount`.
+**Since 2026-11-30 a fixed (so'm) discount is prorated like the percent one:**
+`amountDue = max(0, fee × (1 − percent/100) − amount) × billable / planned − manualExcluded`
+(before, a part month dropped it entirely). `discountAmountApplied` (list, `GET /payments/{id}`)
+and summary `discountAmount` are the share actually taken off the row
+(`amount × billable / planned`); `discountAmountMonthly` (list, `GET /payments/{id}`) is the
+configured monthly value. Summary `fullAmount` is the discounted full month, so
+`fullAmount × billable / planned = amountDue` — the struck-through figure and the label
+come from the same formula as the debt.
 `PUT /users/{id}`: a changed `salary` / `commissionPercentage` applies from the
 current month; earlier months keep the old values.
 

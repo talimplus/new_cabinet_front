@@ -104,13 +104,19 @@ export interface StudentSummaryMonth {
   lessonsBillable?: number
   lessonsExcused?: number
   effectiveBillable?: number
-  /** The un-prorated monthly fee; shown struck through when `isProrated`. */
+  /**
+   * The un-prorated monthly fee after discounts (percent and so'm);
+   * shown struck through when `isProrated`. fullAmount × billable / planned = amountDue.
+   */
   fullAmount?: number
   perLessonAmount?: number
   isProrated?: boolean
   /** Discount percent applied to this group's fee this month. */
   discountPercent?: number
-  /** Fixed so'm discount — once per student, on the main group's row only. */
+  /**
+   * Fixed so'm discount actually taken off this row (monthly amount × lessons
+   * share) — once per student, on the main group's row only.
+   */
   discountAmount?: number
   manualExcludedAmount?: number
   manualExcludedLessons?: number | null

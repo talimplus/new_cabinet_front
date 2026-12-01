@@ -43,10 +43,14 @@ export interface Payment {
   /** Discount percent applied to this month's fee. */
   discountPercentApplied?: number
   /**
-   * Fixed discount (so'm/month). A discount not tied to a subject is taken
-   * ONCE from the student's total — it shows on the main group's row only.
+   * Fixed discount actually taken off THIS row: the monthly so'm amount × the
+   * row's lessons share (billable / planned) — same formula as `amountDue`.
+   * A discount not tied to a subject is taken ONCE from the student's total —
+   * it shows on the main group's row only.
    */
   discountAmountApplied?: number
+  /** The fixed discount as configured (so'm/month), before the lessons share. */
+  discountAmountMonthly?: number
   createdAt: string
   hasPendingReceipt?: boolean
   pendingReceiptsCount?: number
