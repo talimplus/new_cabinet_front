@@ -268,7 +268,7 @@ export default {
     lastGroup: 'Это последняя группа ученика — статус изменится на «Приостановил».',
     confirm: 'Исключить',
     done: '{name} исключён из группы.',
-    doneRefund: 'К возврату: {amount}.',
+    doneCredit: 'Переплата {amount} ушла в другие долги ученика (остаток — на его балансе).',
     doneDebt: 'Долг по этой группе: {amount}.',
   },
   formerStudents: {

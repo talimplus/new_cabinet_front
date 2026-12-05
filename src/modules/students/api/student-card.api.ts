@@ -2,6 +2,7 @@ import { http } from '@/shared/api/http'
 import type { StudentPaymentSummary } from '../interfaces/student-summary.interface'
 import type { PayDebtForm } from '../interfaces/pay-debt.interface'
 import type { TelegramStudentLink } from '../interfaces/telegram-link.interface'
+import type { CreditRefundForm, CreditRefundResponse } from '../interfaces/credit-refund.interface'
 
 /**
  * Everything the `/students/:id` card needs beyond plain student CRUD. The
@@ -27,6 +28,23 @@ export async function payStudentDebt(
 ): Promise<StudentPaymentSummary> {
   const { data } = await http.put<StudentPaymentSummary>(
     `/payments/pay-debt/student/${studentId}`,
+    body,
+  )
+  return data
+}
+
+/**
+ * PUT /payments/refund-credit/student/{id} — the cashier handed overpaid money
+ * back. Overpayment is never refunded by the system on its own: it closes the
+ * student's other debts first and the rest waits as credit; only this call
+ * moves credit to `refundedAmount`.
+ */
+export async function refundStudentCredit(
+  studentId: number,
+  body: CreditRefundForm,
+): Promise<CreditRefundResponse> {
+  const { data } = await http.put<CreditRefundResponse>(
+    `/payments/refund-credit/student/${studentId}`,
     body,
   )
   return data

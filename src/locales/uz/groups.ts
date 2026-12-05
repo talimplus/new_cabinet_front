@@ -267,7 +267,7 @@ export default {
     lastGroup: "Bu uning oxirgi guruhi — o'quvchi \"To'xtatgan\" holatiga o'tadi.",
     confirm: 'Chiqarish',
     done: '{name} guruhdan chiqarildi.',
-    doneRefund: 'Qaytariladigan pul: {amount}.',
+    doneCredit: "Ortiqcha {amount} o'quvchining boshqa qarzlariga o'tdi (qolgani hisobida turadi).",
     doneDebt: 'Shu guruhdagi qarz: {amount}.',
   },
   formerStudents: {

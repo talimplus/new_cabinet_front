@@ -5,6 +5,7 @@ import { usePermissions } from '@/shared/composables/use-permissions'
 import { usePendingReceipts } from '../composables/use-pending-receipts'
 import { BulkConfirmMode } from '../enums/bulk-confirm-mode.enum'
 import ReceiptStatsCards from '../components/ReceiptStatsCards.vue'
+import PendingByStaff from '../components/PendingByStaff.vue'
 import ReceiptFilters from '../components/ReceiptFilters.vue'
 import ReceiptToolbar from '../components/ReceiptToolbar.vue'
 import PendingReceiptsTable from '../components/PendingReceiptsTable.vue'
@@ -21,6 +22,7 @@ onMounted(r.init)
 <template>
   <div class="space-y-4">
     <ReceiptStatsCards :stats="r.stats.value" :loading="r.statsLoading.value" />
+    <PendingByStaff :data="r.byStaff.value" />
 
     <ReceiptFilters
       v-model:date-from="r.filters.dateFrom"

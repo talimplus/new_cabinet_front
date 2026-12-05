@@ -197,6 +197,7 @@ export const API_PERMISSIONS: ApiPermissionRule[] = [
   // ---- payments ----
   { method: GET, path: '/payments/export', permissions: [Permission.PAYMENTS_EXPORT], acceptsCenterId: true },
   { method: GET, path: '/payments/pending-receipts', permissions: [Permission.RECEIPTS_VIEW], acceptsCenterId: true },
+  { method: GET, path: '/payments/pending-receipts/by-staff', permissions: [Permission.RECEIPTS_VIEW], acceptsCenterId: true },
   { method: GET, path: '/payments/receipts-stats', permissions: [Permission.RECEIPTS_VIEW], acceptsCenterId: true },
   { method: GET, path: '/payments/receipt/:receiptId/check', permissions: [Permission.PAYMENTS_VIEW] },
   { method: GET, path: '/payments/student/:studentId/summary', permissions: [Permission.PAYMENTS_VIEW] },
@@ -204,6 +205,7 @@ export const API_PERMISSIONS: ApiPermissionRule[] = [
   { method: PUT, path: '/payments/mark-as-paid/:id', permissions: [Permission.PAYMENTS_CREATE] },
   { method: PUT, path: '/payments/pay-partial/:id', permissions: [Permission.PAYMENTS_CREATE] },
   { method: PUT, path: '/payments/pay-debt/student/:studentId', permissions: [Permission.PAYMENTS_CREATE] },
+  { method: PUT, path: '/payments/refund-credit/student/:studentId', permissions: [Permission.PAYMENTS_CREATE] },
   { method: PUT, path: '/payments/calculate/:id', permissions: [Permission.PAYMENTS_RECALCULATE] },
   { method: POST, path: '/payments/recalculate', permissions: [Permission.PAYMENTS_RECALCULATE], acceptsCenterId: true },
   { method: PUT, path: '/payments/preview-exclusion/:id', permissions: [Permission.PAYMENTS_EXCLUSION] },

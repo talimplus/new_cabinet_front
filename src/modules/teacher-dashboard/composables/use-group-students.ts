@@ -15,8 +15,10 @@ import type { TeacherDashboardResponse, TeacherGroupStudent } from '../interface
  */
 export function payStateOf(s: TeacherGroupStudent): StudentPayState {
   if (!s.monthStatus) return StudentPayState.NONE
-  if (s.monthStatus === PaymentStatus.PAID) return StudentPayState.PAID
+  // The backend marks a handed-in month `paid` at once (the receipt counts as
+  // paid); the "pending" state still shows until the owner confirms it.
   if (s.pendingAmount > 0 && s.amountPaid + s.pendingAmount >= s.amountDue) return StudentPayState.PENDING
+  if (s.monthStatus === PaymentStatus.PAID) return StudentPayState.PAID
   return s.monthStatus === PaymentStatus.PARTIAL ? StudentPayState.PARTIAL : StudentPayState.UNPAID
 }
 

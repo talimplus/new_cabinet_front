@@ -44,10 +44,10 @@ export function useGroupStudentLeave(groupId: number, onDone: () => void) {
     }
   }
 
-  function doneMessage(name: string, refunded: number, debt: number): string {
+  function doneMessage(name: string, credit: number, debt: number): string {
     return [
       t('groups.leave.done', { name }),
-      refunded > 0 ? t('groups.leave.doneRefund', { amount: formatSom(refunded) }) : '',
+      credit > 0 ? t('groups.leave.doneCredit', { amount: formatSom(credit) }) : '',
       debt > 0 ? t('groups.leave.doneDebt', { amount: formatSom(debt) }) : '',
     ].filter(Boolean).join(' ')
   }
@@ -66,7 +66,7 @@ export function useGroupStudentLeave(groupId: number, onDone: () => void) {
         returnLikelihood: state.likelihood ?? undefined,
         reason: state.reason.trim() || undefined,
       })
-      notify.success(doneMessage(`${student.lastName} ${student.firstName}`, res.refundedAmount, res.remainingDebt))
+      notify.success(doneMessage(`${student.lastName} ${student.firstName}`, res.creditAmount, res.remainingDebt))
       state.open = false
       onDone()
     } catch (e) {

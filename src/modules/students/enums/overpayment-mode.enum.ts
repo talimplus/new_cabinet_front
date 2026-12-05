@@ -3,10 +3,13 @@
  * dropped from a paid month (`POST /students/:id/personal-fee/clear` → `overpayment`).
  */
 export enum OverpaymentMode {
-  /** Given back to the student (`refundedAmount`, leaves the till). */
-  REFUND = 'refund',
-  /** Moved to the next months (`creditAmount` → transfer receipt). */
+  /**
+   * Default. Stays the student's money: it first closes their other open debts,
+   * the rest waits as credit for the next months (`creditAmount`).
+   */
   CARRY = 'carry',
+  /** After the other debts, the rest was handed back in cash (`refundedAmount`). */
+  REFUND = 'refund',
 }
 
 export const OVERPAYMENT_MODE_LABEL_KEYS: Record<OverpaymentMode, string> = {

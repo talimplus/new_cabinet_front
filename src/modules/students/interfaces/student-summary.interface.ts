@@ -81,7 +81,10 @@ export interface StudentSummaryTotals {
   totalReceived: number
   /** What is still collectable FROM THE STUDENT — the page's main figure. */
   payableNow: number
-  /** Overpaid money waiting to move to the next month (its row does not exist yet). */
+  /**
+   * The student's credit: overpaid money no open debt could take yet. It moves
+   * to the next month when that row opens, or is handed back (`refund-credit`).
+   */
   creditAmount?: number
 }
 

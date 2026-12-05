@@ -2,6 +2,7 @@ import { computed, reactive, ref } from 'vue'
 import {
   fetchPendingReceipts,
   fetchReceiptsStats,
+  fetchPendingByStaff,
   confirmReceipt,
   confirmReceipts,
   rejectReceipt,
@@ -14,6 +15,7 @@ import { toDateString } from '@/shared/utils/format-date'
 import { formatSom } from '@/shared/utils/format-money'
 import { BulkConfirmMode } from '../enums/bulk-confirm-mode.enum'
 import { emptyReceiptsStats } from '../interfaces/receipts-stats.interface'
+import { emptyPendingByStaff } from '../interfaces/pending-by-staff.interface'
 import type { PendingReceipt } from '../interfaces/pending-receipt.interface'
 import type { PendingReceiptsParams } from '../interfaces/pending-receipts-params.interface'
 import type { ConfirmReceiptsForm } from '../interfaces/confirm-receipts.interface'
@@ -54,6 +56,8 @@ export function usePendingReceipts() {
   const processing = ref(false)
   const stats = ref(emptyReceiptsStats())
   const statsLoading = ref(false)
+  /** Unconfirmed money per cashier — who answers for which shortage. */
+  const byStaff = ref(emptyPendingByStaff())
 
   const filters = reactive<ReceiptFilters>({
     search: '',
@@ -113,7 +117,11 @@ export function usePendingReceipts() {
     statsLoading.value = true
     try {
       // The cards are decoration — a user without the key still gets the table.
-      stats.value = await optionalRequest(fetchReceiptsStats(filterParams()), emptyReceiptsStats())
+      const params = filterParams()
+      ;[stats.value, byStaff.value] = await Promise.all([
+        optionalRequest(fetchReceiptsStats(params), emptyReceiptsStats()),
+        optionalRequest(fetchPendingByStaff(params), emptyPendingByStaff()),
+      ])
     } finally {
       statsLoading.value = false
     }
@@ -249,7 +257,7 @@ export function usePendingReceipts() {
 
   return {
     scope, rows, totalPages, pendingTotal, pendingTotalAmount, loading, processing,
-    stats, statsLoading, filters, hasFilters, selection,
+    stats, statsLoading, byStaff, filters, hasFilters, selection,
     confirmDialog, rejectDialog, rejectReason, bulkDialog,
     init, load, reload, applyFilters, resetFilters, setPage, search,
     openConfirm, confirm, openReject, reject, openBulk, confirmBulk,

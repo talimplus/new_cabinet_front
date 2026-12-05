@@ -16,8 +16,11 @@ export interface StudentLeaveGroupResponse {
   groupId: number
   stopDate: string
   studentStopped: boolean
-  /** Money this leave released: it goes back to the student in cash. */
-  refundedAmount: number
+  /**
+   * Overpaid money this leave released. It is never refunded automatically:
+   * it goes to the student's other open debts, the rest stays as credit.
+   */
+  creditAmount: number
   /** Unpaid total of this group (all months); it stays with the group. */
   remainingDebt: number
 }

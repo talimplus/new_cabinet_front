@@ -25,7 +25,7 @@ export function useStudentPersonalFee(onDone: () => Promise<void> | void) {
     studentId: null as number | null,
     groupId: null as number | null,
     date: null as string | null,
-    overpayment: OverpaymentMode.REFUND,
+    overpayment: OverpaymentMode.CARRY,
   })
   const preview = ref<PersonalFeePreview | null>(null)
   const loading = ref(false)
@@ -55,7 +55,7 @@ export function useStudentPersonalFee(onDone: () => Promise<void> | void) {
   }
 
   async function open(studentId: number, groupId: number): Promise<void> {
-    Object.assign(state, { open: true, studentId, groupId, date: null, overpayment: OverpaymentMode.REFUND })
+    Object.assign(state, { open: true, studentId, groupId, date: null, overpayment: OverpaymentMode.CARRY })
     preview.value = null
     await load()
   }

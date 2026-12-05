@@ -77,7 +77,7 @@ const payable = computed(() => card.payableNow.value > 0)
         v-if="canViewStudents" :student-id="studentId" :student-name="card.fullName.value" :can-edit="canEditStudent"
       />
 
-      <StudentStatsCards :totals="card.totals.value" />
+      <StudentStatsCards :totals="card.totals.value" :student-id="studentId" @changed="card.load" />
 
       <div class="flex flex-wrap items-center justify-end gap-3">
         <span v-if="!payable" class="text-sm text-muted-foreground">{{ t('students.view.allSettled') }}</span>

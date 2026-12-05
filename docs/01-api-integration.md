@@ -391,7 +391,7 @@ to clear coordinates.
 | GET | `/students/{id}/reactivation` | — | `{ status, statusChangedOn: 'YYYY-MM-DD' \| null, today, groups: { id, name, finished }[] }` — only for a `stopped`/`finished` student (else 400). Perm `students.changeStatus` |
 | POST | `/students/transfer/preview` | `{ studentIds*[], fromGroupId*, transferDate? }` | per-student `{ debt, overpaid, attendanceAfterDate }` — the last is the count of source-group marks on/after `transferDate` (0 without it) |
 | POST | `/students/transfer` | `{ studentIds*[], fromGroupId*, toGroupId*, transferDate?, reason?, closeSourceGroup? }` | `{ …, sourceGroupClosed, results[].deletedAttendance }` — **deletes** the student's source-group attendance on/after `transferDate` (attendance lives in one group only). A past date moves the held lessons' fee and teacher commission to the new group; the modal warns (`backdate`) |
-| POST | `/students/{id}/leave-group` | `{ groupId*, stopDate?, returnLikelihood?, reason? }` | `{ studentId, groupId, stopDate, studentStopped, refundedAmount, remainingDebt }` — the student stops in **this group only** (`ACTIVE` student, unfinished group). `stopDate` is exclusive, ≤ today, default today; a `present/late` mark in this group on/after it → 422 `stopDate`. Their last unfinished group → `stopped`, `returnLikelihood` required (else 422). `remainingDebt` = all months of this group |
+| POST | `/students/{id}/leave-group` | `{ groupId*, stopDate?, returnLikelihood?, reason? }` | `{ studentId, groupId, stopDate, studentStopped, creditAmount, remainingDebt }` (`creditAmount` — overpaid money released; it goes to the student's other debts, never refunded automatically) — the student stops in **this group only** (`ACTIVE` student, unfinished group). `stopDate` is exclusive, ≤ today, default today; a `present/late` mark in this group on/after it → 422 `stopDate`. Their last unfinished group → `stopped`, `returnLikelihood` required (else 422). `remainingDebt` = all months of this group |
 | GET | `/students/{id}/discount-periods` | — | **bare array** |
 | POST | `/students/{id}/discount-periods` | `{ percent? \| amount?, groupId?, fromMonth*, toMonth?, reason? }` | period |
 | PUT | `/students/{id}/discount-periods/{periodId}` | same, all optional; sending `percent` or `amount` switches the type | period |
@@ -478,9 +478,10 @@ The status cell shows "Tasdiqlash kutilmoqda" instead of "To'lanmagan"; the
   carriedAmount, appliedAmount, waitingAmount }`. That group's price is 0 from that DAY
   (2026-11-24, mid-month allowed: each lesson uses its own day's price; earlier lessons and other groups untouched, discount kept); its rows to now are
   rebilled with force (paid too). Dearer group price → the difference is debt. Cheaper →
-  `refund` books it to `refundedAmount`; `carry` moves it to `payments.creditAmount` and
-  pays the student's next open months with transfer receipts (same group first); a month
-  whose row does not exist yet gets it from the daily cron (00:10). Date: ≤ today,
+  the overpayment first pays the student's other open debts (oldest first, transfer
+  receipts); what is left: `carry` (default since 2026-12-05) keeps it as
+  `payments.creditAmount` for the next months (daily cron 00:10), `refund` books it to
+  `refundedAmount` (cashier handed it back). Date: ≤ today,
   ≥ 24 months back (422 `fromDate`); no personal price in that group → 400; group the
   student never studied in → 422 `groupId`. Perm `students.personalFee`.
   UI: card header `StudentCardFee` (one price per group) + `StudentPersonalFeeDialog`.
@@ -954,9 +955,23 @@ Row (verified live):
 | PUT | `/payments/reject-receipt/{id}` | — | — |
 | PUT | `/payments/confirm-receipts` | `{ receiptIds?[] \| all*, centerId?, dateFrom?, dateTo?, search? }` | bulk result |
 | PUT | `/payments/pay-debt/student/{studentId}` | `{ amount?, comment?, paymentMethod?, paidAt? }` | summary + `checks[]` |
+| PUT | `/payments/refund-credit/student/{studentId}` | `{ amount? }` (omitted → whole credit) | `{ refunded, creditLeft }` — "Pulni qaytardim"; the ONLY way `refundedAmount` is written |
+| GET | `/payments/pending-receipts/by-staff` | `centerId?, dateFrom?, dateTo?, search?` | `{ staff[{ userId, firstName, lastName, isActive, count, amount, oldestAt, receipts[{ id, amount, checkNo, receivedAt, student, group, forMonth }] }], totalAmount, totalCount }` — unconfirmed money per cashier, biggest first |
 | GET | `/payments/student/{studentId}/summary` | — | `{ student, totals, months[] }` |
 
-`search` (all three receipts endpoints, same filter): student first/last name in either order, group name, or phone digits (≥ 3). `confirm-receipts` applies it only with `all: true`.
+**Paid-money rule (2026-12-05, backend `payments/paid-money.ts`).** A receipt
+counts as paid the moment reception writes it: the row's stored `amountPaid` and
+`status` change at once (`pending` money included). Confirming is internal
+control only — it changes no money; rejecting takes the money back (and any
+transfer receipt made from it). Overpayment is never refunded automatically: it
+becomes `creditAmount` and moves to the student's other open debts oldest-first.
+To keep the screens unchanged, every **view** response splits the paid money:
+`amountPaid` = confirmed part, `pendingAmount` = unconfirmed part (≤ paid),
+`receivedAmount` = both, `remainingAmount` = `amountDue − amountPaid` (till debt),
+`payableNow` = the real debt. A fully handed-in month is `status: paid` with
+`hasPendingReceipt: true` — show "To'langan" plus the "tasdiq kutilmoqda" chip.
+
+`search` (all four receipts endpoints, same filter): student first/last name in either order, group name, or phone digits (≥ 3). `confirm-receipts` applies it only with `all: true`.
 
 `GET /payments` runs **`ensurePayments`** first: missing monthly rows are created
 for ACTIVE students and their groups before the list is returned.

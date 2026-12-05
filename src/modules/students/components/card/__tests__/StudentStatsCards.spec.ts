@@ -1,4 +1,5 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, beforeEach } from 'vitest'
+import { setActivePinia, createPinia } from 'pinia'
 import { mount } from '@vue/test-utils'
 import StudentStatsCards from '../StudentStatsCards.vue'
 import { UiStatCard } from '@/shared/components'
@@ -25,6 +26,8 @@ function mountCards(totals: StudentSummaryTotals | null) {
 }
 
 describe('StudentStatsCards', () => {
+  beforeEach(() => setActivePinia(createPinia()))
+
   it('renders 3 base cards plus the payable-now card (4 total) without pending', () => {
     const wrapper = mountCards(makeTotals({ totalPending: 0 }))
     const cards = wrapper.findAllComponents(UiStatCard)

@@ -5,7 +5,7 @@ import {
   PaymentStatus,
   PAYMENT_STATUS_LABEL_KEYS,
 } from '@/modules/payments/enums/payment-status.enum'
-import { formatMonth } from '@/shared/utils/format-month'
+import { formatMonthName } from '@/shared/utils/format-month'
 import { formatSom } from '@/shared/utils/format-money'
 import { t } from '@/locales'
 import type { StudentSummaryMonth } from '../../../interfaces/student-summary.interface'
@@ -39,9 +39,9 @@ describe('StudentMonthsTable', () => {
     expect(mountTable(months).findAll('tbody tr')).toHaveLength(2)
   })
 
-  it('renders forMonth through formatMonth', () => {
+  it('renders forMonth as a month name', () => {
     const text = mountTable([makeMonth({ forMonth: '2026-03' })]).get('tbody').text()
-    expect(text).toContain(formatMonth('2026-03'))
+    expect(text).toContain(formatMonthName('2026-03'))
   })
 
   it('shows billable/planned lessons, or "—" when lessonsPlanned is null', () => {

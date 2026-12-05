@@ -25,6 +25,7 @@ type PendingReceiptsApi = typeof PendingReceiptsApiModule
 vi.mock('../../api/pending-receipts.api', () => ({
   fetchPendingReceipts: vi.fn<PendingReceiptsApi['fetchPendingReceipts']>(),
   fetchReceiptsStats: vi.fn<PendingReceiptsApi['fetchReceiptsStats']>(),
+  fetchPendingByStaff: vi.fn<PendingReceiptsApi['fetchPendingByStaff']>().mockResolvedValue({ staff: [], totalAmount: 0, totalCount: 0 }),
   confirmReceipt: vi.fn<PendingReceiptsApi['confirmReceipt']>(),
   rejectReceipt: vi.fn<PendingReceiptsApi['rejectReceipt']>(),
   confirmReceipts: vi.fn<PendingReceiptsApi['confirmReceipts']>(),

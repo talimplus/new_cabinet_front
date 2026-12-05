@@ -7,7 +7,7 @@
     :empty-text="t('students.view.table.empty')"
   >
     <template #cell-forMonth="{ row }">
-      <span class="font-mono">{{ formatMonth((row as StudentSummaryMonth).forMonth) }}</span>
+      <span class="whitespace-nowrap">{{ formatMonthName((row as StudentSummaryMonth).forMonth) }}</span>
     </template>
     <template #cell-lessons="{ row }">
       <span v-if="(row as StudentSummaryMonth).lessonsPlanned != null" class="font-mono">
@@ -37,9 +37,16 @@
       </p>
     </template>
     <template #cell-status="{ row }">
-      <UiBadge :variant="PAYMENT_STATUS_VARIANTS[(row as StudentSummaryMonth).status]">
-        {{ t(PAYMENT_STATUS_LABEL_KEYS[(row as StudentSummaryMonth).status]) }}
-      </UiBadge>
+      <div class="flex flex-wrap items-center gap-1">
+        <UiBadge :variant="PAYMENT_STATUS_VARIANTS[(row as StudentSummaryMonth).status]">
+          {{ t(PAYMENT_STATUS_LABEL_KEYS[(row as StudentSummaryMonth).status]) }}
+        </UiBadge>
+        <!-- Counted as paid the moment reception wrote the receipt; only the
+             owner's confirmation is still missing. -->
+        <UiBadge v-if="(row as StudentSummaryMonth).pendingAmount > 0" variant="warning">
+          {{ t('students.view.table.pendingConfirm') }}
+        </UiBadge>
+      </div>
     </template>
   </UiTable>
 </template>
@@ -49,7 +56,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { UiTable, UiBadge } from '@/shared/components'
 import { formatSom } from '@/shared/utils/format-money'
-import { formatMonth } from '@/shared/utils/format-month'
+import { formatMonthName } from '@/shared/utils/format-month'
 import {
   PAYMENT_STATUS_LABEL_KEYS,
   PAYMENT_STATUS_VARIANTS,

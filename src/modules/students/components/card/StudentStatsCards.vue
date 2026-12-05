@@ -1,4 +1,8 @@
 <template>
+  <StudentCreditRefund
+    v-if="(totals?.creditAmount ?? 0) > 0" class="mb-3"
+    :student-id="studentId ?? null" :credit="totals?.creditAmount ?? 0" :can-refund="canTakePayment" @changed="emit('changed')"
+  />
   <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
     <UiStatCard
       v-for="card in cards"
@@ -19,12 +23,16 @@ import { useI18n } from 'vue-i18n'
 import { UiStatCard } from '@/shared/components'
 import { Coins, CheckCircle2, TrendingDown, Clock, HandCoins, Wallet } from '@/shared/icons'
 import { formatSom } from '@/shared/utils/format-money'
+import { usePermissions } from '@/shared/composables/use-permissions'
+import StudentCreditRefund from './StudentCreditRefund.vue'
 import type { Component } from 'vue'
 import type { StudentSummaryTotals } from '../../interfaces/student-summary.interface'
 
 const { t } = useI18n()
 
-const props = defineProps<{ totals: StudentSummaryTotals | null }>()
+const props = defineProps<{ totals: StudentSummaryTotals | null; studentId?: number | null }>()
+const emit = defineEmits<{ changed: [] }>()
+const { canTakePayment } = usePermissions()
 
 interface StatTile {
   label: string
@@ -68,7 +76,7 @@ const cards = computed<StatTile[]>(() => {
     })
   }
 
-  // Overpaid money moved toward a month whose row does not exist yet.
+  // Overpaid money no open debt could take yet (the student's credit).
   if ((x?.creditAmount ?? 0) > 0) {
     tiles.push({
       label: t('students.view.stats.credit'),

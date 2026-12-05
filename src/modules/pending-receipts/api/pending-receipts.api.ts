@@ -4,6 +4,7 @@ import type {
   PendingReceiptsResponse,
 } from '../interfaces/pending-receipts-params.interface'
 import type { ReceiptsStatsResponse } from '../interfaces/receipts-stats.interface'
+import type { PendingByStaffResponse } from '../interfaces/pending-by-staff.interface'
 import type {
   ConfirmReceiptsForm,
   ConfirmReceiptsResponse,
@@ -26,6 +27,19 @@ export async function fetchReceiptsStats(
   params: PendingReceiptsParams,
 ): Promise<ReceiptsStatsResponse> {
   const { data } = await http.get<ReceiptsStatsResponse>('/payments/receipts-stats', { params })
+  return data
+}
+
+/**
+ * GET /payments/pending-receipts/by-staff — unconfirmed money grouped by who
+ * took it (the shortage control). Same filters as the list.
+ */
+export async function fetchPendingByStaff(
+  params: PendingReceiptsParams,
+): Promise<PendingByStaffResponse> {
+  const { data } = await http.get<PendingByStaffResponse>('/payments/pending-receipts/by-staff', {
+    params,
+  })
   return data
 }
 
