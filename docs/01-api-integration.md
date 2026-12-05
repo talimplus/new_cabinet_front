@@ -962,8 +962,9 @@ Row (verified live):
 **Paid-money rule (2026-12-05, backend `payments/paid-money.ts`).** A receipt
 counts as paid the moment reception writes it: the row's stored `amountPaid` and
 `status` change at once (`pending` money included). Confirming is internal
-control only — it changes no money; rejecting takes the money back (and any
-transfer receipt made from it). Overpayment is never refunded automatically: it
+control only — it changes no student money; rejecting takes the money back (and any
+transfer receipt made from it). Teacher commission still counts **confirmed money only**:
+confirming adds it to that month's teacher pay. Overpayment is never refunded automatically: it
 becomes `creditAmount` and moves to the student's other open debts oldest-first.
 To keep the screens unchanged, every **view** response splits the paid money:
 `amountPaid` = confirmed part, `pendingAmount` = unconfirmed part (≤ paid),
