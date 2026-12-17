@@ -1,4 +1,5 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, beforeEach } from 'vitest'
+import { setActivePinia, createPinia } from 'pinia'
 import { mount } from '@vue/test-utils'
 import StudentMonthsTable from '../StudentMonthsTable.vue'
 import {
@@ -28,12 +29,17 @@ function makeMonth(overrides: Partial<StudentSummaryMonth> = {}): StudentSummary
 }
 
 function mountTable(months: StudentSummaryMonth[]) {
-  return mount(StudentMonthsTable, { props: { months } })
+  return mount(StudentMonthsTable, {
+    props: { months },
+    global: { stubs: { RouterLink: { template: '<a><slot /></a>' } } },
+  })
 }
 
 // UiTable renders each row twice (desktop table + mobile card), so element
 // counts are scoped to `tbody` — the desktop rendering.
 describe('StudentMonthsTable', () => {
+  beforeEach(() => setActivePinia(createPinia()))
+
   it('renders one row per month scoped to tbody', () => {
     const months = [makeMonth({ paymentId: 1 }), makeMonth({ paymentId: 2 })]
     expect(mountTable(months).findAll('tbody tr')).toHaveLength(2)
@@ -67,10 +73,16 @@ describe('StudentMonthsTable', () => {
     expect(wrapper.get('tbody').find('.font-semibold.text-danger').exists()).toBe(false)
   })
 
-  it('shows the cash-debt hint only when pendingAmount > 0', () => {
-    const withPending = mountTable([makeMonth({ pendingAmount: 1000, remaining: 20000 })]).get('tbody')
+  it('shows the cash-debt hint (= cashDebt, not remaining) only when pendingAmount > 0', () => {
+    // prod payment 2664: only a pending receipt — cash debt 85 000, not amountDue.
+    const withPending = mountTable([
+      makeMonth({ amountDue: 285000, amountPaid: 0, pendingAmount: 85000, cashDebt: 85000, remaining: 285000, payableNow: 200000 }),
+    ]).get('tbody')
     expect(withPending.text()).toContain(
-      t('students.view.table.cashDebtHint', { amount: formatSom(20000) }),
+      t('students.view.table.cashDebtHint', { amount: formatSom(85000) }),
+    )
+    expect(withPending.text()).not.toContain(
+      t('students.view.table.cashDebtHint', { amount: formatSom(285000) }),
     )
 
     const noPending = mountTable([makeMonth({ pendingAmount: 0, remaining: 20000 })]).get('tbody')

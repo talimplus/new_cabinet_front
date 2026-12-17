@@ -1002,10 +1002,12 @@ for ACTIVE students and their groups before the list is returned.
 | `amountPaid` | Confirmed by an admin — money in the till |
 | `pendingAmount` | Taken by reception, awaiting confirmation — on that employee |
 | `receivedAmount` | `amountPaid + pendingAmount` — what the student actually handed over |
-| `remainingAmount` | `amountDue − amountPaid` — **the till's** debt |
+| `cashDebt` | **Cash-desk debt ("Kassa qarzi")** = sum of this row's unconfirmed (`pending`) receipts, not capped by `amountPaid` (part may sit in `creditAmount`). List rows and `summary.months[]` (2026-12-17) |
+| `remainingAmount` / summary `remaining` | Legacy `amountDue − amountPaid` = `payableNow + pending` — **not** the cash debt, do not display as such |
 | `payableNow` | `amountDue − receivedAmount` — **what to still collect from the student** ⭐ |
 
-Collection screens must use **`payableNow`**, never `remainingAmount`.
+Collection screens must use **`payableNow`**, never `remainingAmount`. All of these come
+from one backend function (`paymentMoneyView`, `payments/paid-money.ts`); the front only shows them.
 
 ```jsonc
 // pay-partial / mark-as-paid response (verified)

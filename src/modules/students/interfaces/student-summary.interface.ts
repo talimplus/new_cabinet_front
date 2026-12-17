@@ -98,7 +98,12 @@ export interface StudentSummaryMonth {
   amountPaid: number
   pendingAmount: number
   receivedAmount: number
-  /** Cash-desk debt: amountDue − amountPaid. */
+  /**
+   * Cash-desk debt = pendingAmount: taken by reception, not yet confirmed by
+   * the owner. Computed by the backend (`paymentMoneyView`) — show as is.
+   */
+  cashDebt?: number
+  /** Legacy: amountDue − amountPaid (confirmed) = payableNow + cashDebt. Not the cash debt. */
   remaining: number
   /** amountDue − receivedAmount. */
   payableNow: number

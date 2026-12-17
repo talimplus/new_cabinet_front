@@ -9,6 +9,16 @@
     <template #cell-forMonth="{ row }">
       <span class="whitespace-nowrap">{{ formatMonthName((row as StudentSummaryMonth).forMonth) }}</span>
     </template>
+    <template #cell-groupName="{ row }">
+      <RouterLink
+        v-if="canViewGroups && (row as StudentSummaryMonth).groupId"
+        :to="{ name: 'group-detail', params: { id: (row as StudentSummaryMonth).groupId } }"
+        class="font-medium text-primary hover:underline"
+      >
+        {{ (row as StudentSummaryMonth).groupName }}
+      </RouterLink>
+      <span v-else>{{ (row as StudentSummaryMonth).groupName }}</span>
+    </template>
     <template #cell-lessons="{ row }">
       <span v-if="(row as StudentSummaryMonth).lessonsPlanned != null" class="font-mono">
         {{ (row as StudentSummaryMonth).lessonsBillable ?? 0 }} /
@@ -22,7 +32,7 @@
     <template #cell-amountPaid="{ row }">
       <span class="font-mono">{{ formatSom((row as StudentSummaryMonth).amountPaid) }}</span>
     </template>
-    <!-- What to collect FROM THE STUDENT; the till's own debt is the hint below. -->
+    <!-- What to collect FROM THE STUDENT; the till's debt (pending receipts) is the hint below. -->
     <template #cell-payableNow="{ row }">
       <span
         class="font-mono"
@@ -32,7 +42,7 @@
       </span>
       <p v-if="(row as StudentSummaryMonth).pendingAmount > 0" class="text-xs text-muted-foreground">
         {{ t('students.view.table.cashDebtHint', {
-          amount: formatSom((row as StudentSummaryMonth).remaining),
+          amount: formatSom((row as StudentSummaryMonth).cashDebt ?? (row as StudentSummaryMonth).pendingAmount),
         }) }}
       </p>
     </template>
@@ -56,6 +66,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { UiTable, UiBadge } from '@/shared/components'
 import { formatSom } from '@/shared/utils/format-money'
+import { usePermissions } from '@/shared/composables/use-permissions'
 import { formatMonthName } from '@/shared/utils/format-month'
 import {
   PAYMENT_STATUS_LABEL_KEYS,
@@ -66,6 +77,7 @@ import type { StudentSummaryMonth } from '../../interfaces/student-summary.inter
 import type { TableColumn } from '@/shared/interfaces/table-column.interface'
 
 const { t } = useI18n()
+const { canViewGroups } = usePermissions()
 
 defineProps<{ months: StudentSummaryMonth[]; loading?: boolean }>()
 
