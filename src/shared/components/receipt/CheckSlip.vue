@@ -44,6 +44,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { formatSom } from '@/shared/utils/format-money'
+import { formatCheckMonth } from '@/shared/utils/format-month'
 import { formatDateTime } from '@/shared/utils/format-date'
 import { PAYMENT_METHOD_LABEL_KEYS } from '@/shared/enums/payment-method.enum'
 import { ReceiptStatus } from '@/shared/enums/receipt-status.enum'
@@ -64,7 +65,7 @@ const rows = computed(() => {
     { label: t('payments.check.phone'), value: c.student?.phone || '—' },
     { label: t('payments.check.group'), value: c.group?.name || '—' },
     { label: t('payments.check.teacher'), value: c.teacher?.fullName || '—' },
-    { label: t('payments.check.month'), value: c.forMonth || '—' },
+    { label: t('payments.check.month'), value: formatCheckMonth(c.forMonth) },
     { label: t('payments.check.paymentMethod'), value: `${method}${paid}` },
     { label: t('payments.check.balanceBefore'), value: formatSom(c.balanceBefore) },
     { label: t('payments.check.balanceAfter'), value: formatSom(c.balanceAfter) },

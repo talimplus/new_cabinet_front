@@ -15,3 +15,11 @@ export function formatMonthName(value?: string | null): string {
   if (!year || !month) return '—'
   return `${t(`common.months.${month}`)} ${year}`
 }
+
+/** Backend `forMonth` → "2026 avgust" / "2026 август" for printed checks, or "—". */
+export function formatCheckMonth(value?: string | null): string {
+  if (!value) return '—'
+  const [year, month] = value.split('-')
+  if (!year || !month) return '—'
+  return `${year} ${t(`common.months.${month}`).toLowerCase()}`
+}

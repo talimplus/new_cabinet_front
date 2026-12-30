@@ -9,7 +9,8 @@
       <UiBadge :variant="(row as Holiday).centerId === null ? 'primary' : 'neutral'">{{ centerLabel((row as Holiday).centerId) }}</UiBadge>
     </template>
     <template #actions="{ row }">
-      <div class="flex justify-end">
+      <div class="flex justify-end gap-1">
+        <UiIconButton v-if="canManage && canEdit(row as Holiday)" :icon="Pencil" tone="primary" :label="t('common.edit')" @click="emit('edit', row as Holiday)" />
         <UiIconButton v-if="canManage" :icon="Trash2" tone="danger" :label="t('common.delete')" @click="emit('delete', row as Holiday)" />
       </div>
     </template>
@@ -20,15 +21,24 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { UiTable, UiBadge, UiIconButton } from '@/shared/components'
-import { Trash2 } from '@/shared/icons'
+import { Pencil, Trash2 } from '@/shared/icons'
 import { formatDate } from '@/shared/utils/format-date'
 import type { TableColumn } from '@/shared/interfaces/table-column.interface'
 import type { Holiday } from '../interfaces/holiday.interface'
 
 type Row = Record<string, unknown>
 const { t } = useI18n()
-defineProps<{ rows: Holiday[]; loading?: boolean; canManage?: boolean; centerLabel: (id: number | null) => string }>()
-const emit = defineEmits<{ delete: [Holiday] }>()
+withDefaults(
+  defineProps<{
+    rows: Holiday[]
+    loading?: boolean
+    canManage?: boolean
+    canEdit?: (h: Holiday) => boolean
+    centerLabel: (id: number | null) => string
+  }>(),
+  { canEdit: () => true },
+)
+const emit = defineEmits<{ edit: [Holiday]; delete: [Holiday] }>()
 
 const range = (h: Holiday): string =>
   h.fromDate === h.toDate ? formatDate(h.fromDate) : `${formatDate(h.fromDate)} – ${formatDate(h.toDate)}`

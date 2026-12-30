@@ -1,12 +1,12 @@
 import { computed, reactive, ref } from 'vue'
-import { fetchHolidays, createHoliday, deleteHoliday } from '../api/holidays.api'
+import { fetchHolidays, createHoliday, updateHoliday, deleteHoliday } from '../api/holidays.api'
 import { useNotificationStore } from '@/stores/notification.store'
 import { useScopeStore } from '@/stores/scope.store'
 import { mapBackendErrors } from '@/shared/utils/backend-errors'
-import { toDateString } from '@/shared/utils/format-date'
+import { parseDate, toDateString } from '@/shared/utils/format-date'
 import { t } from '@/locales'
 import { useQueryState } from '@/shared/composables/use-query-state'
-import type { Holiday } from '../interfaces/holiday.interface'
+import type { Holiday, HolidayForm } from '../interfaces/holiday.interface'
 import type { SelectOption } from '@/shared/interfaces/select-option.interface'
 
 export interface HolidayFormState {
@@ -14,7 +14,7 @@ export interface HolidayFormState {
   fromDate: Date | null
   toDate: Date | null
   name: string
-  /** Only for the active center (admin with a center picked); else org-wide. */
+  /** Only for `scopeCenterId` (admin only); else org-wide. */
   onlyActiveCenter: boolean
   saving: boolean
   errors: Record<string, string>
@@ -28,6 +28,8 @@ export function useHolidays() {
   const year = ref(new Date().getFullYear())
   const rows = ref<Holiday[]>([])
   const loading = ref(false)
+  /** The row open in the form; `null` — a new holiday. */
+  const editing = ref<Holiday | null>(null)
   const pendingDelete = ref<Holiday | null>(null)
   const deleting = ref(false)
   const form = reactive<HolidayFormState>({
@@ -43,8 +45,10 @@ export function useHolidays() {
     oneOf: { year: () => yearOptions.value.map((o) => o.value) },
     onExternalChange: () => void load(),
   })
-  /** An admin with a concrete center picked may scope a holiday to it. */
-  const canScopeToCenter = computed(() => scope.canSwitch && scope.activeCenter !== null)
+  /** The center the form's checkbox means: the edited holiday's own one, else the active one. */
+  const scopeCenterId = computed(() => editing.value?.centerId ?? scope.activeCenter?.id ?? null)
+  /** An admin with a concrete center may scope a holiday to it. */
+  const canScopeToCenter = computed(() => scope.canSwitch && scopeCenterId.value !== null)
 
   async function load(): Promise<void> {
     loading.value = true
@@ -61,8 +65,18 @@ export function useHolidays() {
   }
 
   function openForm(): void {
+    editing.value = null
     Object.assign(form, { open: true, fromDate: null, toDate: null, name: '', onlyActiveCenter: false, errors: {} })
   }
+  function openEdit(row: Holiday): void {
+    editing.value = row
+    Object.assign(form, {
+      open: true, fromDate: parseDate(row.fromDate), toDate: parseDate(row.toDate), name: row.name,
+      onlyActiveCenter: row.centerId !== null, errors: {},
+    })
+  }
+  /** Org-wide holidays are edited by admins only (the backend answers 404 to others). */
+  const canEdit = (row: Holiday): boolean => scope.canSwitch || row.centerId !== null
   function setField(patch: Partial<Pick<HolidayFormState, 'fromDate' | 'toDate' | 'name' | 'onlyActiveCenter'>>): void {
     Object.assign(form, patch)
   }
@@ -84,13 +98,15 @@ export function useHolidays() {
     if (!validate()) return
     form.saving = true
     try {
-      await createHoliday({
+      const payload: HolidayForm = {
         fromDate: toDateString(form.fromDate),
         toDate: toDateString(form.toDate),
         name: form.name.trim(),
-        centerId: canScopeToCenter.value && form.onlyActiveCenter ? scope.activeCenterId : null,
-      })
-      notify.success(t('holidays.messages.created'))
+        centerId: canScopeToCenter.value && form.onlyActiveCenter ? scopeCenterId.value : null,
+      }
+      if (editing.value) await updateHoliday(editing.value.id, payload)
+      else await createHoliday(payload)
+      notify.success(t(editing.value ? 'holidays.messages.updated' : 'holidays.messages.created'))
       form.open = false
       await load()
     } catch (e) {
@@ -120,8 +136,8 @@ export function useHolidays() {
   }
 
   return {
-    year, yearOptions, rows, loading, form, pendingDelete, deleting, canScopeToCenter,
-    activeCenterName: computed(() => scope.activeCenter?.name ?? ''),
-    load, setYear, openForm, setField, closeForm, submit, confirmDelete, centerLabel,
+    year, yearOptions, rows, loading, form, editing, pendingDelete, deleting, canScopeToCenter,
+    scopeCenterName: computed(() => (scopeCenterId.value === null ? '' : centerLabel(scopeCenterId.value))),
+    load, setYear, openForm, openEdit, canEdit, setField, closeForm, submit, confirmDelete, centerLabel,
   }
 }

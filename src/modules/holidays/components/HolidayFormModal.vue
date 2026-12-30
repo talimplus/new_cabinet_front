@@ -1,5 +1,5 @@
 <template>
-  <UiModal :model-value="state.open" :title="t('holidays.addTitle')" size="sm" :close-on-overlay="!state.saving" @update:model-value="emit('close')">
+  <UiModal :model-value="state.open" :title="editing ? t('holidays.editTitle') : t('holidays.addTitle')" size="sm" :close-on-overlay="!state.saving" @update:model-value="emit('close')">
     <div class="space-y-4">
       <UiInput :model-value="state.name" :label="t('holidays.form.name')" :placeholder="t('holidays.form.namePlaceholder')" :error="state.errors.name" @update:model-value="emit('change', { name: String($event ?? '') })" />
       <div class="grid gap-4 sm:grid-cols-2">
@@ -27,7 +27,7 @@ import { UiModal, UiInput, UiDatepicker, UiCheckbox, UiButton } from '@/shared/c
 import type { HolidayFormState } from '../composables/use-holidays'
 
 const { t } = useI18n()
-defineProps<{ state: HolidayFormState; canScopeToCenter: boolean; activeCenterName: string }>()
+defineProps<{ state: HolidayFormState; canScopeToCenter: boolean; activeCenterName: string; editing?: boolean }>()
 const emit = defineEmits<{
   close: []
   submit: []

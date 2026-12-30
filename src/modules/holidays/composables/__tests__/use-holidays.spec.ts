@@ -176,7 +176,7 @@ describe('useHolidays', () => {
       scope.setActive(2)
       const h = useHolidays()
       expect(h.canScopeToCenter.value).toBe(true)
-      expect(h.activeCenterName.value).toBe('Markaz 2')
+      expect(h.scopeCenterName.value).toBe('Markaz 2')
 
       h.openForm()
       fillValid(h)

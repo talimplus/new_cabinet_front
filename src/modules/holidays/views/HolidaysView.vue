@@ -11,12 +11,13 @@
       </div>
     </div>
 
-    <HolidaysTable :rows="rows" :loading="loading" :can-manage="canManageSchedule" :center-label="centerLabel" @delete="pendingDelete = $event" />
+    <HolidaysTable :rows="rows" :loading="loading" :can-manage="canManageSchedule" :can-edit="canEdit" :center-label="centerLabel" @edit="openEdit" @delete="pendingDelete = $event" />
 
     <HolidayFormModal
       :state="form"
+      :editing="!!editing"
       :can-scope-to-center="canScopeToCenter"
-      :active-center-name="activeCenterName"
+      :active-center-name="scopeCenterName"
       @close="closeForm"
       @change="setField"
       @submit="submit"
@@ -46,8 +47,8 @@ import { useHolidays } from '../composables/use-holidays'
 const { t } = useI18n()
 const { canManageSchedule } = usePermissions()
 const {
-  year, yearOptions, rows, loading, form, pendingDelete, deleting, canScopeToCenter, activeCenterName,
-  load, setYear, openForm, setField, closeForm, submit, confirmDelete, centerLabel,
+  year, yearOptions, rows, loading, form, editing, pendingDelete, deleting, canScopeToCenter, scopeCenterName,
+  load, setYear, openForm, openEdit, canEdit, setField, closeForm, submit, confirmDelete, centerLabel,
 } = useHolidays()
 onMounted(load)
 </script>

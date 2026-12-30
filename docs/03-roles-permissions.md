@@ -371,7 +371,7 @@ automatically (`01-api-integration.md` §2.6).
 | POST/DELETE | `/groups/:id/pauses[/:pauseId]` | `groups.update` | |
 | GET | `/attendance/absences` | `attendance.view` | ⊕ |
 | GET | `/holidays` | `schedule.view` \| `groups.view` \| `attendance.view` | ⊕ |
-| POST/DELETE | `/holidays[/:id]` | `schedule.manage` | |
+| POST/PUT/DELETE | `/holidays[/:id]` | `schedule.manage` | |
 | GET | `/candidates`, `/candidates/:id` | `candidates.view` | ⊕ (list) |
 | POST/PUT/DELETE | `/candidates[/:id]` | `candidates.manage` | |
 | PUT | `/attendance/absences/:id/follow-up` | `attendance.manage` | |

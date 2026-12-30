@@ -13,6 +13,12 @@ export async function createHoliday(form: HolidayForm): Promise<Holiday> {
   return data
 }
 
+/** PUT /holidays/{id} — full form; payments are recalculated when dates or center change. */
+export async function updateHoliday(id: number, form: HolidayForm): Promise<Holiday> {
+  const { data } = await http.put<Holiday>(`/holidays/${id}`, form)
+  return data
+}
+
 /** DELETE /holidays/{id}. */
 export async function deleteHoliday(id: number): Promise<void> {
   await http.delete(`/holidays/${id}`)

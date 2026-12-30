@@ -870,6 +870,7 @@ Attaching a different syllabus **clears the previous topic assignments**.
 |---|---|---|---|
 | GET | `/holidays` | `centerId?` ⊕, `year?` | `[{ id, centerId, fromDate, toDate, name, createdAt }]` — center's + org-wide (`centerId: null`) |
 | POST | `/holidays` | `{ fromDate*, toDate*, name*, centerId? }` (`null` = whole org; non-admin pinned to own center) | holiday · **422** when attendance exists on those days |
+| PUT | `/holidays/{id}` | same body as POST (full form) | holiday · **422** only for *newly* covered days with attendance · 404 when non-admin edits an org-wide / other center's one |
 | DELETE | `/holidays/{id}` | — | `{ success: true }` |
 
 No lessons on holidays in any group; the monthly fee does **not** change (holiday

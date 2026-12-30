@@ -3,6 +3,7 @@ export default {
   subtitle: "Bu kunlarda hech bir guruhda dars bo'lmaydi. Oylik to'lov o'zgarmaydi.",
   year: 'Yil',
   addTitle: "Bayram kunini qo'shish",
+  editTitle: 'Bayram kunini tahrirlash',
   allCenters: 'Barcha filiallar',
   days: '{count} kun',
   empty: 'Bu yil uchun bayram kunlari kiritilmagan',
@@ -30,6 +31,7 @@ export default {
   },
   messages: {
     created: "Bayram kuni qo'shildi",
+    updated: "Bayram kuni o'zgartirildi",
     deleted: "Bayram kuni o'chirildi",
   },
   journalNote: 'Bayram (dars yo\'q)',

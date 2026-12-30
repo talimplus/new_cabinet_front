@@ -582,6 +582,7 @@ Qabulxona uchun: kelmagan o'quvchilarga qo'ng'iroq qilib sababini yozish. Yangi:
 ### 3.12 `/holidays` — Bayram kunlari (YANGI)  ✅ **BAJARILDI (2026-09-27)**
 
 - [x] Ro'yxat (yil tanlash), qo'shish (nomi, sana oralig'i, admin faol filial tanlagan bo'lsa "faqat shu filial uchun"), o'chirish. `schedule.manage`
+- [x] Tahrirlash (`PUT /holidays/:id`, 2026-12-30): nomi, sanalar, filial; tashkilot bayramini faqat admin tahrirlaydi
 - [x] Davomat jurnalida oyga tushgan bayramlar eslatmasi (`AttendanceHolidaysNote`)
 - [x] To'lovlar jadvali va talaba kartasida qo'llangan chegirma (`10% · 50 000 so'm`); summadagi chegirma bitta (asosiy) guruh qatorida
 - [x] Xodim formasida "oylik/foiz shu oydan kuchga kiradi" izohi

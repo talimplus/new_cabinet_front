@@ -11,7 +11,7 @@ export interface Holiday {
   createdAt: string
 }
 
-/** POST /holidays body. `centerId` null/omitted = the whole organization. */
+/** POST /holidays and PUT /holidays/{id} body. `centerId` null/omitted = the whole organization. */
 export interface HolidayForm {
   fromDate: string
   toDate: string

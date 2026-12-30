@@ -121,6 +121,7 @@ export const API_PERMISSIONS: ApiPermissionRule[] = [
     acceptsCenterId: true,
   },
   { method: POST, path: '/holidays', permissions: [Permission.SCHEDULE_MANAGE] },
+  { method: PUT, path: '/holidays/:id', permissions: [Permission.SCHEDULE_MANAGE] },
   { method: DELETE, path: '/holidays/:id', permissions: [Permission.SCHEDULE_MANAGE] },
 
   // ---- harakatlar jurnali (tashkilot bo'yicha, centerId yo'q) ----
