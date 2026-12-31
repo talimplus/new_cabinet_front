@@ -1,6 +1,7 @@
 export default {
   title: 'Зарплата',
   year: 'Год',
+  searchPlaceholder: 'Поиск по имени сотрудника...',
   center: 'Центр',
   emptyState: 'Данные о зарплате за этот месяц не найдены',
   table: {

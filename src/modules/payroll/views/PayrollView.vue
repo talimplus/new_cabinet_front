@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { onMounted, computed, ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { UiSelect, UiConfirmDialog } from '@/shared/components'
+import { UiConfirmDialog } from '@/shared/components'
 import { usePermissions } from '@/shared/composables/use-permissions'
 import { usePayroll } from '../composables/use-payroll'
+import PayrollToolbar from '../components/PayrollToolbar.vue'
 import PayrollMonthTabs from '../components/PayrollMonthTabs.vue'
 import PayrollTable from '../components/PayrollTable.vue'
 import PayStaffModal from '../components/PayStaffModal.vue'
@@ -25,22 +26,16 @@ const extraRef = ref<InstanceType<typeof StaffExtraDialog> | null>(null)
 /** A bonus defaults to the row's month; an advance to the current one. */
 const openExtra = (kind: StaffExtraKind, row: StaffSalary) =>
   extraRef.value?.open(kind, { userId: row.userId, name: `${row.user.firstName} ${row.user.lastName}`, month: row.forMonth })
-
-const yearOptions = computed(() => p.yearOptions.value.map((y) => ({ label: String(y), value: y })))
-const toYear = (v: unknown) => (typeof v === 'number' ? p.setYear(v) : undefined)
 </script>
 
 <template>
   <div class="space-y-4">
-    <div class="w-full max-w-[10rem]">
-      <UiSelect
-        :model-value="p.filters.year"
-        :options="yearOptions"
-        :searchable="false"
-        :clearable="false"
-        @update:model-value="toYear"
-      />
-    </div>
+    <PayrollToolbar
+      v-model:search="p.filters.search"
+      :year="p.filters.year"
+      :years="p.yearOptions.value"
+      @update:year="p.setYear"
+    />
 
     <PayrollMonthTabs
       :model-value="p.filters.month"
@@ -52,7 +47,7 @@ const toYear = (v: unknown) => (typeof v === 'number' ? p.setYear(v) : undefined
     <PayrollMonthBanner :for-month="p.forMonth.value" />
 
     <PayrollTable
-      :rows="p.rows.value"
+      :rows="p.visibleRows.value"
       :loading="p.loading.value"
       :can-pay="canPaySalary"
       :can-view-staff="canViewStaffPerformance"
@@ -64,7 +59,7 @@ const toYear = (v: unknown) => (typeof v === 'number' ? p.setYear(v) : undefined
       @bonus="openExtra(StaffExtraKind.BONUS, $event)"
     />
 
-    <PayrollTotals :rows="p.rows.value" />
+    <PayrollTotals :rows="p.visibleRows.value" />
 
     <StaffExtraDialog ref="extraRef" @saved="p.load" />
     <UiConfirmDialog

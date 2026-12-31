@@ -17,6 +17,8 @@ interface PayrollFilters {
   year: number
   /** "MM". */
   month: string
+  /** Employee name; filtered on the page — the list is not paginated. */
+  search: string
 }
 
 interface PayModalState {
@@ -36,6 +38,9 @@ interface StaffModalState {
   userId: number | null
 }
 
+/** Lower case, with every apostrophe variant (oʻ, o‘, o’, o`) as one. */
+const normalizeName = (value: string): string => value.toLowerCase().replace(/[ʻʼ‘’`´]/g, "'")
+
 /** List/state logic for the payroll (staff salaries) page. */
 export function usePayroll() {
   const scope = useScopeStore()
@@ -48,10 +53,12 @@ export function usePayroll() {
   const filters = reactive<PayrollFilters>({
     year: now.getFullYear(),
     month: String(now.getMonth() + 1).padStart(2, '0'),
+    search: '',
   })
   // Out-of-range months are clamped by `clampMonth()` in init.
   useQueryState(filters, {
     oneOf: { month: Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, '0')) },
+    debounce: ['search'],
     onExternalChange: () => init(),
   })
 
@@ -67,6 +74,16 @@ export function usePayroll() {
     deductionType: StaffDeductionType.OTHER,
   })
   const staffModal = reactive<StaffModalState>({ open: false, userId: null })
+
+  /** Rows whose name has every typed word, in any order ("Valiyev Ali" too). */
+  const visibleRows = computed(() => {
+    const words = normalizeName(filters.search).split(/\s+/).filter(Boolean)
+    if (!words.length) return rows.value
+    return rows.value.filter(({ user }) => {
+      const name = normalizeName(`${user.firstName} ${user.lastName}`)
+      return words.every((word) => name.includes(word))
+    })
+  })
 
   const forMonth = computed(() => `${filters.year}-${filters.month}`)
   const showCommission = computed(() => hasTeachers(rows.value))
@@ -173,7 +190,7 @@ export function usePayroll() {
   }
 
   return {
-    scope, rows, loading, filters, forMonth, showCommission, pay, staffModal,
+    scope, rows, visibleRows, loading, filters, forMonth, showCommission, pay, staffModal,
     yearOptions, monthOptions, deductionReady,
     init, load, setYear, setMonth, openPay, openDetails, openStaff, confirmPay,
     getTotalSalary, getRemaining,

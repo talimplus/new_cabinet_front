@@ -940,7 +940,7 @@ Row (verified live):
 | Method | Path | Params / Body | Response |
 |---|---|---|---|
 | GET | `/payments` | `centerId?, page?, perPage?, status?, forMonth?, overdueOnly?, studentId?, groupId?, teacherId?, dateFrom?, dateTo?, search?` | `{ data, meta }` |
-| GET | `/payments/export` | same filters, **no pagination** | **.xlsx blob** |
+| GET | `/payments/export` | same filters, **no pagination** | **.xlsx blob** — one sheet per month: №, Ism Familiya, (O'qituvchi — only without `teacherId`), Narxi, Cheg, Berdi, Qarz, T-sana, Kv-ya, Imzo |
 | GET | `/payments/{id}` | — | Payment |
 | PUT | `/payments/{id}` | `{ plannedStudyUntilDate? }` | Payment |
 | PUT | `/payments/mark-as-paid/{id}` | `{ comment?, paymentMethod?, paidAt? }` | `{ receipt, payment, pending, check }` |
@@ -1437,7 +1437,8 @@ Reestrdagi o'quvchining oylik to'lovini davlat qoplaydi (integratsiya yo'q). Ver
   `isRegistry` + `registryThisMonth`; months `isRegistry` + `registryAmount`.
 - Payment rows: `isRegistry`, `registryAmount` (decimal string), `registryLessons`. A whole-month registry row is
   `amountDue 0`, `status paid`; a split month keeps the student's own part as `amountDue`. `/registry/month`
-  students also carry `registryLessons`, `amountDue`, `amountPaid`, `refundedAmount` (paid in a registry month).
+  students also carry `registryLessons` (since 2026-12-31 without the lessons marked `absent`/`excused` — the
+  state does not pay for them, so `registryAmount` drops too; ordinary students are not affected), `amountDue`, `amountPaid`, `refundedAmount` (paid in a registry month).
 - **Approval** (2026-11-29): a saver without `registry.approve` does not change the mark — `POST/PUT /students`
   returns `registryRequest: { id, status: 'pending', isRegistry, fromDate, includePaidMonths, requestedBy, createdAt }`
   (and `registry: null`, `isRegistry` unchanged); `GET /students/:id` returns the pending one (or `null`). One

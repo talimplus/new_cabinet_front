@@ -1,6 +1,7 @@
 export default {
   title: 'Ish haqi',
   year: 'Yil',
+  searchPlaceholder: 'Xodim ismi boʻyicha qidirish...',
   center: 'Markaz',
   emptyState: 'Bu oy uchun ish haqi maʼlumotlari topilmadi',
   table: {

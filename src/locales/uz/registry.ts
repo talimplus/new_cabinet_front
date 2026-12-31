@@ -69,7 +69,7 @@ export default {
     title: 'Qanday hisoblanadi?',
     free: "Reestrdagi o'quvchidan oylik to'lov olinmaydi — uning puli davlatdan keladi.",
     teacher: "O'qituvchi bu o'quvchi uchun guruh narxidan o'z foizini oladi (masalan narx 400 000, foiz 50% → 200 000). Summa darhol o'qituvchi oyligiga qo'shiladi.",
-    prorate: "O'quvchi oy o'rtasida qo'shilsa yoki ketsa, o'qituvchi ulushi o'tilgan darslar soniga qarab hisoblanadi.",
+    prorate: "O'quvchi oy o'rtasida qo'shilsa yoki ketsa, o'qituvchi ulushi o'tilgan darslar soniga qarab hisoblanadi. O'quvchi darsga kelmasa (\"Kelmadi\" yoki \"Sababli\"), o'sha dars uchun pul hisoblanmaydi — davlat kelmagan o'quvchi uchun to'lamaydi.",
     state: 'Davlat tushirgan pul har oy filial bo‘yicha kiritiladi. Foyda = davlat puli − o‘qituvchilarga berilgan.',
     mark: "O'quvchi formasida \"Davlat reestrida\" belgisi qo'yiladi va kun tanlanadi (o'tgan kun ham bo'lishi mumkin). Oy o'rtasidan bo'lsa — oy darslar soni bo'yicha o'quvchi va davlat orasida bo'linadi. O'sha oy uchun o'quvchi pul to'lagan bo'lsa so'raladi: \"ha\" — pul ortiqcha bo'lib qoladi, \"yo'q\" — reestr keyingi oydan. Olib tashlansa ham tanlangan kundan.",
     off: "Filialda reestr o'chirilsa, reestr o'quvchilari shu oydan oddiy to'laydi; o'tgan oylar o'zgarmaydi.",

@@ -133,7 +133,7 @@ export interface StudentSummaryMonth {
   isRegistry?: boolean
   /** Group price × lessons share — the base of the teacher's % in a registry month. */
   registryAmount?: number
-  /** Lessons of the month on the registry (part of it when the mark starts mid-month). */
+  /** Registry lessons the state pays for — absent and excused ones are left out. */
   registryLessons?: number
 }
 

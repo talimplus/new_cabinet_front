@@ -65,7 +65,7 @@ export interface RegistryStudentRow {
   groupFee: number
   lessonsPlanned: number
   lessonsBillable: number
-  /** Lessons on the registry — fewer than `lessonsBillable` when the mark starts mid-month. */
+  /** Registry lessons the state pays for: from the mark's day, without absent/excused ones. */
   registryLessons: number
   registryAmount: number
   /** The student's own part of a split month. */
