@@ -940,7 +940,7 @@ Row (verified live):
 | Method | Path | Params / Body | Response |
 |---|---|---|---|
 | GET | `/payments` | `centerId?, page?, perPage?, status?, forMonth?, overdueOnly?, studentId?, groupId?, teacherId?, dateFrom?, dateTo?, search?` | `{ data, meta }` |
-| GET | `/payments/export` | same filters, **no pagination** | **.xlsx blob** — one sheet per month: №, Ism Familiya, (O'qituvchi — only without `teacherId`), Narxi, Cheg, Berdi, Qarz, T-sana, Kv-ya, Imzo |
+| GET | `/payments/export` | same filters, **no pagination** | **.xlsx blob** — one sheet per month: №, Ism Familiya, (O'qituvchi — only without `teacherId`), Narxi, Cheg, Berdi, Qarz, T-sana, Kv-ya, Imzo ("Reestr" on state-registry rows) |
 | GET | `/payments/{id}` | — | Payment |
 | PUT | `/payments/{id}` | `{ plannedStudyUntilDate? }` | Payment |
 | PUT | `/payments/mark-as-paid/{id}` | `{ comment?, paymentMethod?, paidAt? }` | `{ receipt, payment, pending, check }` |
